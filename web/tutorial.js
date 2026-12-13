@@ -44,24 +44,54 @@ const reports = {
   routes: {
     query: (l, fixed) => (fixed ? l.query : l.preview),
     render(data, fixed, original) {
-      const linked = new Set(fixed ? data.map((row) => row[1]) : []);
-      const rows = original
-        .slice()
-        .sort((a, b) => Number(linked.has(b[1])) - Number(linked.has(a[1])));
-      const html = `<ul class="connections">${rows
-        .map(([source, report]) => {
-          const found = linked.has(report);
-          return `<li class="${found ? "linked" : ""}">
-          ${fixed ? `<span>${esc(source)} <span aria-label="supplies a number to" role="img">→</span></span>` : ""}
-          <b>${esc(report)}</b>
-          <small>${fixed ? (found ? "Check" : "Separate total") : ""}</small></li>`;
-        })
-        .join("")}</ul>`;
+      // Draw the two chains in copy order, independently of SQL row order.
+      const saved = new Map(
+        fixed ? data.map(([, report, value]) => [report, Number(value)]) : [],
+      );
+      const north = 600;
+      function chain(start, affected) {
+        const seen = new Set([start]);
+        let source = start,
+          html = "";
+        while (true) {
+          const next = original.find(([from]) => from === source)?.[1];
+          if (!next || seen.has(next)) break;
+          seen.add(next);
+          const amount = saved.get(next);
+          const [state, status] = !affected
+            ? ["unaffected", "No check for this change"]
+            : !fixed
+              ? ["pending", "Check this copy"]
+              : amount === north
+                ? ["current", "Up to date"]
+                : ["stale", "Needs updating"];
+          html += `<li class="${state}">
+            <span class="copy-arrow" role="img" aria-label="supplies this number to">↓</span>
+            <div><b>${esc(next)}</b>${amount !== undefined ? `<strong>${money(amount)}</strong>` : ""}<small>${status}</small></div>
+          </li>`;
+          source = next;
+        }
+        return html;
+      }
+      const html = `<div class="copy-map">
+        <section>
+          <div class="copy-source"><h3>North total</h3>
+            <strong><del>€1,000</del> ${money(north)}</strong>
+            <p>Only North stores count. Moving Station to South removes €400.</p></div>
+          <ol aria-label="Copies of the North total">${chain("North total", true)}</ol>
+        </section>
+        <section>
+          <div class="copy-source"><h3>All stores</h3>
+            <strong>€1,250</strong>
+            <p>Station’s €400 counts whether the store is in North or South.</p></div>
+          <ol aria-label="Copies of the company total">${chain("All stores", false)}</ol>
+        </section>
+      </div>`;
       return {
         html,
         outcome: fixed
-          ? `Check the weekly email and Monday’s slides for €1,000. The company summary uses the total for all stores, which stayed at €1,250.`
-          : "Where did each report get its number? Follow the North total to find out.",
+          ? `The email already shows ${money(saved.get("Weekly email"))}. The slides still show ${money(saved.get("Monday slides"))}. Update the slides to ${money(north)}.`
+          : "Start with the total that changed. Follow its arrows and check each copy you reach.",
       };
     },
   },

@@ -52,9 +52,9 @@ You manage North. Someone listed Station under North even though the store belon
 
 You corrected Station’s region. The North report for the same week now shows €600 instead of €1,000. Someone may have copied the earlier total.
 
-**[Trace the North total](https://miguelelgallo.github.io/enterprise-graphs/#w02)**. Read each arrow from left to right. Where does Monday’s presentation get its number?
+**[Check the email and slides](https://miguelelgallo.github.io/enterprise-graphs/#w02)**. Start with the total that changed. Follow its arrows down to the reports that use it. Which copy still shows €1,000?
 
-**Check your reasoning.** The North total goes into the weekly email. The slides use that email. Check both. The company summary uses all stores, so this correction leaves its total unchanged. A directed path shows where to look. Open the reports to see which figures they actually contain.
+**Check your reasoning.** Station’s €400 counts in company sales whether the store is in North or South. Only the North total changed. Its directed path leads to the weekly email and then to Monday’s slides. Check both copies. The email already shows €600. The slides still show €1,000 and need an update.
 
 **Try it at work.** Find one number copied into slides from an email or spreadsheet. Record every step between the source and the presentation.
 

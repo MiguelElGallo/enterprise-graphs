@@ -68,17 +68,26 @@ def tutorial(page: Page, index: int):
                 "€1,000 €600" if fixed else "€1,000"
             )
         if index == 2:
-            assert sorted(page.locator(".connections b").all_inner_texts()) == [
-                "Company summary",
-                "Monday slides",
+            paths = page.locator(".copy-map ol")
+            assert paths.nth(0).locator("b").all_inner_texts() == [
                 "Weekly email",
+                "Monday slides",
             ]
-            assert page.locator(".linked b").all_inner_texts() == (
-                ["Weekly email", "Monday slides"] if fixed else []
-            )
-            assert page.locator(".connections [role=img]").count() == (
-                3 if fixed else 0
-            )
+            assert paths.nth(1).locator("b").all_inner_texts() == ["Company summary"]
+            assert page.locator(".copy-map [role=img]").count() == 3
+            assert page.locator(".unaffected b").inner_text() == "Company summary"
+            assert page.locator(".unaffected strong").count() == 0
+            if fixed:
+                assert page.locator(".current b").inner_text() == "Weekly email"
+                assert page.locator(".current strong").inner_text() == "€600"
+                assert page.locator(".stale b").inner_text() == "Monday slides"
+                assert page.locator(".stale strong").inner_text() == "€1,000"
+                assert (
+                    "Update the slides to €600" in page.locator("#outcome").inner_text()
+                )
+            else:
+                assert page.locator(".pending").count() == 2
+                assert paths.locator("strong").count() == 0
         if index == 3:
             assert page.locator(".definitions strong").all_inner_texts() == [
                 "€600",
@@ -97,7 +106,7 @@ def tutorial(page: Page, index: int):
     assert ["dependency", "directed path", "label"][index - 1] in page.locator(
         ".idea"
     ).inner_text()
-    expected_choice = [1, 0, 2][index - 1]
+    expected_choice = [1, 1, 2][index - 1]
     choices = page.locator("[data-choice]")
     for n in range(choices.count()):
         if n != expected_choice:
@@ -147,8 +156,11 @@ def tutorial(page: Page, index: int):
         (
             "North total",
             "All stores",
-            [["North total", "Weekly email"], ["Weekly email", "Monday slides"]],
-            [["All stores", "Company summary"]],
+            [
+                ["North total", "Weekly email", "600"],
+                ["Weekly email", "Monday slides", "1000"],
+            ],
+            [["All stores", "Company summary", "1250"]],
         ),
         (
             "'Sales'",
@@ -220,7 +232,7 @@ def keyboard_navigation(page: Page, url: str):
                     "document.documentElement.scrollWidth <= innerWidth"
                 )
             if i < 3:
-                page.locator("[data-choice]").nth([1, 0][i - 1]).press("Enter")
+                page.locator("[data-choice]").nth(1).press("Enter")
                 page.locator(".handoff a").press("Enter")
                 page.locator(f'nav [href="#w{i + 1:02}"][aria-current]').wait_for(
                     state="attached"
