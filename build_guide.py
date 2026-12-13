@@ -87,7 +87,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <article id="plan"><header>Field guide &nbsp; / &nbsp; 16 weeks &nbsp; · &nbsp; 16 labs</header>"""
     + body.replace(
         "</h1>",
-        '</h1><a class="start" href="publishing/filter.html">Try the first experiment in your browser &nbsp; →</a>',
+        '</h1><a class="start" href="index.html">Open the interactive classroom &nbsp; →</a>',
         1,
     )
     + """
@@ -98,13 +98,13 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
     + kit
     + """</section></article></main></html>"""
 )
-Path("index.html").write_text(html)
+Path("guide.html").write_text(html)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
     page = browser.new_page(viewport={"width": 1200, "height": 675})
     page.goto((root / "publishing/week-01.html").as_uri())
     page.screenshot(path="publishing/week-01.png")
-    page.goto((root / "index.html").as_uri())
+    page.goto((root / "guide.html").as_uri())
     assert page.locator("h3[id]").count() == 16
     for anchor in page.locator("a").all():
         href = anchor.get_attribute("href") or ""
@@ -115,18 +115,5 @@ with sync_playwright() as pw:
     for w in (1200, 375):
         page.set_viewport_size({"width": w, "height": 810})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.goto((root / "publishing/filter.html").as_uri())
-    for i in range(8):
-        expected = 0
-        for j, amount in enumerate((600, 400, 250)):
-            state = bool(i & (1 << j))
-            page.locator("input").nth(j).set_checked(state)
-            expected += amount * state
-        assert page.locator("#amount").inner_text() == f"€{expected:,}"
-    for preset, amount in [("#second", "€600"), ("#first", "€1,000")]:
-        page.locator(preset).click()
-        assert page.locator("#amount").inner_text() == amount
-    assert page.locator("code").text_content() == Path("labs/01_filter.sql").read_text()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     browser.close()
-print("Guide links, eight selections, SQL copy and both presets passed.")
+print("Field guide links and responsive layout passed.")

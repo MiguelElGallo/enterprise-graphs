@@ -29,15 +29,17 @@ summary{cursor:pointer;color:#08645a;font-weight:bold}pre{overflow:auto;backgrou
 </fieldset>
 <article aria-live="polite">
 <div class="k">Eligible order value</div>
-<strong id="amount">€1,000</strong>
-<div class="track"><div class="fill" id="bar" style="width:80%"></div></div>
-<div id="change">€0 vs v1</div>
-<div id="part">2 of 3 orders included</div>
+<strong id="amount">…</strong>
+<div class="track"><div class="fill" id="bar" style="width:0%"></div></div>
+<div id="change">Loading DuckDB…</div>
+<div id="part"></div>
 </article></div>
 <footer><b>Follow the two inputs.</b> Order amounts supply the euros. Account eligibility decides which rows enter the sum. A useful dependency graph records both relationships.
 <p>Try switching from v1 to v2. Which team would you ask to explain the difference?</p>
+<p><a href="../#w01">Edit the query in lesson 1 →</a></p>
+<details><summary>See the live DuckDB query</summary><pre id="live-query"></pre></details>
 <details><summary>Reproduce both revisions in DuckDB</summary>
-<p>The controls calculate the example locally in JavaScript. Run this SQL separately to check the original two scenarios.</p><pre><code>-- DuckDB. One row per order. The eligible accounts are a set, so use EXISTS.
+<p>Run this SQL separately to check the original two scenarios.</p><pre><code>-- DuckDB. One row per order. The eligible accounts are a set, so use EXISTS.
 WITH orders(id, account, eur) AS (
     VALUES (&#x27;O1&#x27;,&#x27;A&#x27;,600), (&#x27;O2&#x27;,&#x27;B&#x27;,400), (&#x27;O3&#x27;,&#x27;C&#x27;,250)
 ), eligibility(revision, account) AS (
@@ -52,16 +54,4 @@ FROM orders o CROSS JOIN scenarios s
 GROUP BY s.revision ORDER BY s.revision;
 </code></pre></details>
 </footer></main>
-<script>
-const boxes=[...document.querySelectorAll('input')], el=id=>document.getElementById(id);
-function update(){
- const selected=boxes.filter(b=>b.checked),total=selected.reduce((sum,b)=>sum+Number(b.value),0);
- el('amount').textContent='€'+total.toLocaleString('en-US');
- el('change').textContent=(total<1000?'−':total>1000?'+':'')+'€'+Math.abs(total-1000).toLocaleString('en-US')+' vs v1';
- el('part').textContent=selected.length+' of 3 orders included';
- el('bar').style.width=total/1250*100+'%';
-}
-function setVersion(n){boxes.forEach((b,i)=>b.checked=i<n);update()}
-el('first').onclick=()=>setVersion(2);el('second').onclick=()=>setVersion(1);
-boxes.forEach(b=>b.onchange=update);update();
-</script></html>
+<script type="module" src="../assets/filter.js?v=430d22cfab90"></script></html>

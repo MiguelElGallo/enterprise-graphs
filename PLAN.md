@@ -8,6 +8,8 @@ Start with a number that changed. Follow it through the systems that produced it
 
 ## Run the labs
 
+[Open the browser classroom](https://miguelelgallo.github.io/enterprise-graphs/). Each lesson includes its own DuckDB database, starter SQL and a checked exercise. Local setup is optional. The commands below run the companion labs.
+
 [Download the project ZIP](https://github.com/MiguelElGallo/enterprise-graphs/archive/refs/heads/main.zip) and extract it, or [clone the repository](https://github.com/MiguelElGallo/enterprise-graphs). Install [uv](https://docs.astral.sh/uv/), open a terminal in the project folder and run `uv run --locked run.py 1`. Replace 1 with any week number or `all`. The first run downloads Python and the locked dependencies as needed. All data is synthetic. No cloud account is required.
 
 ## Your weekly routine
@@ -53,7 +55,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** how a filter can affect a result without supplying any euros. Specify the grain first. Each row represents one order. The eligible accounts form a set.
 
-**Run** `uv run --locked run.py 1` with [one standalone SQL file](labs/01_filter.sql). Open the [interactive example](publishing/filter.html) and switch account B off.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w01)** · Companion lab `uv run --locked run.py 1` with [one standalone SQL file](labs/01_filter.sql). Open the [interactive example](publishing/filter.html) and switch account B off.
 
 **Check** that both revisions contain €1,250 in orders. The eligible total moves from €1,000 to €600. Add a second B membership to v1. The amount stays put because the query uses EXISTS. Predict what a join would do.
 
@@ -67,7 +69,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** directed edges, reachability, hop count and cycles. An arrow goes from the influencing input to the affected output. Ownership has a different meaning.
 
-**Run** `uv run --locked run.py 2` with [recursive SQL](labs/02_walk.sql) and the [edge list](data/edges.csv). The query deliberately adds one reverse edge to test a cycle.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w02)** · Companion lab `uv run --locked run.py 2` with [recursive SQL](labs/02_walk.sql) and the [edge list](data/edges.csv). The query deliberately adds one reverse edge to test a cycle.
 
 **Check** that board and forecast are two hops away, each with two simple paths. Remove the added reverse edge. Forecast loses one route. Finance stays out of the result.
 
@@ -81,7 +83,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** to start ontology design with questions the model must answer, known as competency questions. Use SKOS to organize business terms, synonyms and broader concepts.
 
-**Run** `uv run --locked run.py 3` with the [glossary](data/glossary.ttl) and [label lookup](labs/03_terms.py). Decide which accounts count before selecting a metric.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w03)** · Companion lab `uv run --locked run.py 3` with the [glossary](data/glossary.ttl) and [label lookup](labs/03_terms.py). Decide which accounts count before selecting a metric.
 
 **Check** that Sales resolves to two concepts. Give just one concept the alternative label Board sales and query that label. Predict which original assertion will fail.
 
@@ -95,7 +97,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** RDF triples, identifiers, literals and Turtle syntax. Two source records can describe one real company. A matching name is insufficient evidence.
 
-**Run** `uv run --locked run.py 4` with the [identifier builder](labs/04_identity.py). Read the [model](data/model.ttl) aloud as sentences. Serialize and load it again.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w04)** · Companion lab `uv run --locked run.py 4` with the [identifier builder](labs/04_identity.py). Read the [model](data/model.ttl) aloud as sentences. Serialize and load it again.
 
 **Check** that renaming CRM 42 leaves billing 42 unchanged. Try a local ID containing a slash. Then remove the source system from the key and explain the collision.
 
@@ -113,7 +115,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** classes, subclasses, subproperties and inverses. The model says filters is a specialized form of influences. It also says dependsOn is its inverse.
 
-**Run** `uv run --locked run.py 5` with [OWL RL inference](labs/05_infer.py). Write the three predicted triples before looking at the output.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w05)** · Companion lab `uv run --locked run.py 5` with [OWL RL inference](labs/05_infer.py). Write the three predicted triples before looking at the output.
 
 **Check** that eligibleTotal becomes an Asset and depends on eligibility. Board has an indirect path to the input. The rule set does not infer a direct dependency for it. Remove the inverse axiom to see which conclusion disappears.
 
@@ -127,7 +129,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** why missing knowledge and failed validation answer different questions. Our example organization chooses exactly one accountable team per metric.
 
-**Run** `uv run --locked run.py 6` with the [SHACL shape](labs/06_owner.ttl) and [four test cases](labs/06_validate.py). Validation uses the asserted graph without extra inference.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w06)** · Companion lab `uv run --locked run.py 6` with the [SHACL shape](labs/06_owner.ttl) and [four test cases](labs/06_validate.py). Validation uses the asserted graph without extra inference.
 
 **Check** missing, multiple, wrong-type and valid owners. Only Finance alone passes. Add a second valid Team and use two teams to isolate the maximum-count violation.
 
@@ -141,7 +143,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** SPARQL triple patterns, alternatives and repeated paths. Separate the metric owner from the dashboard owner.
 
-**Run** `uv run --locked run.py 7` with the [query](labs/07_impact.rq) and [test](labs/07_query.py). Trace the plus sign in the path with a pencil.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w07)** · Companion lab `uv run --locked run.py 7` with the [query](labs/07_impact.rq) and [test](labs/07_query.py). Trace the plus sign in the path with a pencil.
 
 **Check** board and forecast both point to Finance through the metric. Ops is excluded. Removing the filter edge empties the result. Remove just one dashboard edge and look for the other path.
 
@@ -155,7 +157,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** how property graphs attach attributes to relationships and allow independent evidence records. Contrast an endpoint question with a request for a witness path.
 
-**Run** `uv run --locked run.py 8` with the [NetworkX projection](labs/08_paths.py). Compare to week 7. Two records support one dependency. Collapse them only for the path calculation.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w08)** · Companion lab `uv run --locked run.py 8` with the [NetworkX projection](labs/08_paths.py). Compare to week 7. Two records support one dependency. Collapse them only for the path calculation.
 
 **Check** two dashboards agree across both representations. Board has two distinct node routes. Remove the direct route and print the longer one. Keep the two evidence records for audit.
 
@@ -173,7 +175,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** the difference between design dependencies, an execution and the data versions it used. PROV-O gives those roles precise names.
 
-**Run** `uv run --locked run.py 9` with the [manifest fragment](data/manifest_excerpt.json), [run graph](data/run.ttl) and [comparison](labs/09_evidence.py).
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w09)** · Companion lab `uv run --locked run.py 9` with the [manifest fragment](data/manifest_excerpt.json), [run graph](data/run.ttl) and [comparison](labs/09_evidence.py).
 
 **Check** two sources overlap. The audit check is only declared in this sample. Add it as an observed input with the corresponding ID. Explain why incomplete telemetry could produce the original gap.
 
@@ -187,7 +189,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** how an OpenLineage column facet can distinguish a value contribution from a filter condition.
 
-**Run** `uv run --locked run.py 10` with the [facet fragment](data/columnLineage_excerpt.json) and [mapping](labs/10_indirect.py).
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w10)** · Companion lab `uv run --locked run.py 10` with the [facet fragment](data/columnLineage_excerpt.json) and [mapping](labs/10_indirect.py).
 
 **Check** that DIRECT aggregation and INDIRECT filter reconstruct the two input edges. Remove the indirect input. The expected-edge comparison should fail. Ask where a JOIN subtype would belong.
 
@@ -201,7 +203,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** identity boundaries, visibility and incomplete coverage across Snowflake and Unity Catalog.
 
-**Run** `uv run --locked run.py 11` with [two export readers](labs/11_sources.py), [Snowflake-shaped rows](data/snowflake_excerpt.csv) and [Databricks-shaped rows](data/databricks_excerpt.csv).
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w11)** · Companion lab `uv run --locked run.py 11` with [two export readers](labs/11_sources.py), [Snowflake-shaped rows](data/snowflake_excerpt.csv) and [Databricks-shaped rows](data/databricks_excerpt.csv).
 
 **Check** two namespaced edges survive. One masked object and one path-only input need separate handling. Add a second masked row. Never collapse all asterisks into a shared asset.
 
@@ -215,7 +217,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** valid time and record time. A February correction can change our current understanding of January.
 
-**Run** `uv run --locked run.py 12` with the [bitemporal SQL example](labs/12_time.sql). Draw two timelines before running it.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w12)** · Companion lab `uv run --locked run.py 12` with the [bitemporal SQL example](labs/12_time.sql). Draw two timelines before running it.
 
 **Check** January 15 as known on January 20 yields Finance. As known on February 1 it yields Sales. For February 1 itself, Finance owns it. Replace one exclusive end with an inclusive end to expose a boundary error.
 
@@ -233,7 +235,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** to transfer the method to an operational domain. Identify suppliers, batches, kits and parcels. Require an admissible sequence of relationships.
 
-**Run** `uv run --locked run.py 13` with the [supply records](data/supply.csv) and [SPARQL query](labs/13_supply.py).
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w13)** · Companion lab `uv run --locked run.py 13` with the [supply records](data/supply.csv) and [SPARQL query](labs/13_supply.py).
 
 **Check** two kits point to Parcel1. Parcel2 shares a depot through a different kit and stays excluded. Add BatchA to Kit3 and predict the new set. Count parcels separately from kits.
 
@@ -247,7 +249,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** a policy under which each intermediate node must also be visible. A visible endpoint alone does not establish a permitted path.
 
-**Run** `uv run --locked run.py 14` with the [visibility experiment](labs/14_scope.py) using synthetic data.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w14)** · Companion lab `uv run --locked run.py 14` with the [visibility experiment](labs/14_scope.py) using synthetic data.
 
 **Check** filtering only the final list produces one extra endpoint. Apply the visibility rule before traversal. Add a separate allowed route to the public report and explain why it can now appear.
 
@@ -261,7 +263,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** fan-out, selectivity and the cost of choosing the wrong workload. Fix the edge count and vary the graph shape.
 
-**Run** `uv run --locked run.py 15` with the [benchmark](labs/15_scale.py). Repeat with `EDGES=100000 uv run --locked run.py 15`.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w15)** · Companion lab `uv run --locked run.py 15` with the [benchmark](labs/15_scale.py). Repeat with `EDGES=100000 uv run --locked run.py 15`.
 
 **Check** the million-edge chain, binary tree and star reach 3, 14 and 1,000,000 nodes from the root. Record five warm timings, the median and the engine version. Try a leaf as the start.
 
@@ -275,7 +277,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 **Learn** to combine measurement, model validation and impact analysis in an actionable report.
 
-**Run** `uv run --locked run.py 16` with the [review generator](labs/16_decision.py). Compare the [recorded output](evidence/run.txt) with your own.
+**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w16)** · Companion lab `uv run --locked run.py 16` with the [review generator](labs/16_decision.py). Compare the [recorded output](evidence/run.txt) with your own.
 
 **Check** the €400 decrease, Finance and two dashboards. Removing ownership or the only filter link triggers a hold. Remove only the forecast links to demonstrate a remaining weakness. Partial coverage can still produce a plausible answer.
 

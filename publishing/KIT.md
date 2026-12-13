@@ -27,7 +27,7 @@ These are synthetic records. [Week 2](https://miguelelgallo.github.io/enterprise
 
 ## Before sharing
 
-- Share the [standalone browser demo](filter.html) and [the SQL](../labs/01_filter.sql). Check access from a signed-out browser. For plain-text platforms, render the two table rows as short lines.
+- Share the [browser demo](filter.html) and [the SQL](../labs/01_filter.sql). Check access from a signed-out browser. For plain-text platforms, render the two table rows as short lines.
 - Use [the before/after image](week-01.png) for the feed. Suggested alt text — Three orders total €1,250 in both revisions. Removing account B from eligibility lowers the included sum from €1,000 to €600.
 - For a source note, link to [Snowflake’s filter-only limitation](https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage) and [the OpenLineage column facet](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/). Keep product behavior separate from the local SQL result.
 - The v2 plus C answer is €850. If someone asks about duplicates, point to EXISTS. A join that returns multiple matches per order can inflate the sum.
