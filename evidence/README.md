@@ -8,4 +8,6 @@ The separate orders calculator has eight possible account selections. Their tota
 
 ## Browser checks
 
-Run `npm test` with Chrome and uv installed. [The browser suite](../tests/browser.py) runs the store correction, both answers, undo and the optional North and South queries at desktop and phone widths. It also executes starter and exercise SQL for lessons 2–16. It verifies the original calculator against DuckDB-Wasm, checks that the course makes no requests to external hosts during use and exercises stopping, recovery, CSV export and progress. The browser and companion engines are separately pinned. The browser header reports the actual engine version.
+Run `npm test` with Chrome and uv installed. [The browser suite](../tests/browser.py) runs all three store tutorials at desktop and phone widths. It checks every answer, undo, the optional SQL edits, downloads and the About page. It also covers keyboard navigation at 320 × 568 and 568 × 320 and executes starter and exercise SQL for lessons 4–16. It verifies the original calculator against DuckDB-Wasm, checks that the course makes no requests to external hosts during use and exercises stopping, recovery, CSV export and progress. The browser and companion engines are separately pinned. The browser header reports the actual engine version.
+
+See the [three-lesson peer review](lesson-review.md) and the classroom screenshots for [Lesson 1](classroom.png), [Lesson 2](routes.png) and [Lesson 3](terms.png).

@@ -717,249 +717,23 @@ footer {
     font-size: 13px;
   }
 }
-/* Guided cases */
-.case-intro {
-  max-width: 84ch;
-  color: #375358;
-  font-size: 17px;
-}
-.investigation {
-  margin-top: 24px;
-  padding: 22px 26px 15px;
-  border-radius: 15px;
-  background: #f6faf8;
-  border: 1px solid #d5e5dd;
-}
-.investigation h2 {
-  margin: 4px 0 2px;
-}
-.investigation > p,
-.route-view p,
-.checkpoint p {
-  font-size: 15px;
-  color: #405c5f;
-}
-.switches,
-.selector,
 .choices {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex-wrap: wrap;
 }
-.switches {
-  margin: 17px 0 20px;
-  justify-content: space-between;
-}
-.selector button,
 .choices button {
-  background: white;
   border: 1px solid #c6d7d1;
-  color: #29474a;
-  padding: 8px 14px;
+  padding: 10px 14px;
+  text-align: left;
 }
-.selector button[aria-pressed="true"],
 .choices button[aria-pressed="true"] {
   background: var(--green);
-  border-color: var(--green);
   color: white;
 }
-.selector button[aria-pressed="false"]:hover,
 .choices button[aria-pressed="false"]:hover {
   background: #e5f1eb;
-}
-.money-view,
-.route-view,
-.terms-view {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 32px;
-  align-items: center;
-}
-.order-row {
-  display: grid;
-  grid-template-columns: 20px auto 80px;
-  gap: 10px;
-  align-items: center;
-}
-.order-row + .order-row {
-  margin-top: 8px;
-}
-.order-row span {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.track {
-  background: #e4ede8;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.track div {
-  padding: 7px 10px;
-  font: 650 15px var(--mono);
-  min-width: 60px;
-  text-align: right;
-}
-.include {
-  background: #10755f;
-  color: white;
-}
-.exclude {
-  background: repeating-linear-gradient(
-    130deg,
-    #d4e0da,
-    #d4e0da 5px,
-    #e1e9e5 5px,
-    #e1e9e5 10px
-  );
-}
-.metric-card {
-  background: #17383b;
-  border-radius: 12px;
-  padding: 16px 21px;
-  color: #b9f4d8;
-  font-size: 14px;
-  font-weight: 650;
-}
-.metric-card strong {
-  display: block;
-  color: white;
-  font-size: 36px;
-  letter-spacing: -0.04em;
-  line-height: 1.35;
-}
-.metric-card span:last-child {
-  color: #d1dfde;
-  font-weight: 500;
-}
-.finding {
-  font-size: 15px;
-  margin-top: 18px;
-  border-left: 3px solid #dc8a39;
-  padding-left: 13px;
-}
-.trace {
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--green);
-}
-.trace summary {
-  cursor: pointer;
-  font-weight: 750;
-  width: fit-content;
-}
-.trace pre {
-  background: #132f34;
-  color: #e3f7ef;
-  border-radius: 8px;
-  padding: 16px;
-  font: 13px/1.6 var(--mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.takeaways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  gap: 12px;
-  align-items: start;
-}
-.practice-title {
-  margin: 32px 0 -12px;
-}
-.route-view {
-  grid-template-columns: 1.1fr 1fr;
-  gap: 24px;
-}
-.route-view svg {
-  display: block;
-  max-width: 480px;
-  width: 100%;
-  margin: auto;
-}
-.route-view svg text {
-  text-anchor: middle;
-  fill: var(--ink);
-  font:
-    700 15px Manrope,
-    sans-serif;
-}
-.route-view svg .verbs text {
-  font: 600 13px var(--mono);
-  fill: #426562;
-}
-.route-view .visited rect {
-  fill: var(--green);
-}
-.route-view .visited text {
-  fill: white;
-}
-.route-view .future rect {
-  fill: white;
-  stroke: #b0c7bf;
-}
-.route-view .reached,
-.route-view .pending {
-  stroke-width: 2;
-  fill: none;
-  stroke: #00755d;
-}
-.route-view .pending {
-  stroke: #99adaa;
-  stroke-dasharray: 5 4;
-}
-.route-view strong {
-  display: block;
-  margin-bottom: 8px;
-}
-.path-row {
-  font: 550 13px/1.6 var(--mono);
-  border-top: 1px solid #d6e5df;
-  padding: 6px 0;
-  overflow-wrap: anywhere;
-}
-.terms-view {
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.term {
-  background: white;
-  border: 1px solid #cbded4;
-  border-radius: 10px;
-  padding: 17px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 10px;
-}
-.term:only-child {
-  grid-column: 1/-1;
-}
-.term strong {
-  color: var(--green);
-  font-size: 26px;
-  grid-column: 2;
-  grid-row: 2/4;
-}
-.term span {
-  font-size: 14px;
-  color: #426562;
-}
-.term .code-id {
-  font: 600 12px var(--mono);
-  color: var(--green);
-}
-.term b,
-.term span {
-  grid-column: 1;
-}
-.checkpoint {
-  padding: 22px 0;
-  border-block: 1px solid var(--line);
-}
-.checkpoint h2 {
-  font-size: 21px;
-  margin: 6px 0 16px;
 }
 #feedback:not(:empty) {
   border-radius: 8px;
@@ -974,85 +748,7 @@ footer {
   background: #fff5e3;
   color: #773c04;
 }
-.bridge {
-  margin-top: 16px;
-  max-width: 80ch;
-}
-@media (max-width: 850px) {
-  .money-view,
-  .terms-view,
-  .route-view {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .metric-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    justify-content: space-between;
-  }
-  .metric-card strong {
-    font-size: 26px;
-  }
-}
-@media (max-width: 580px) {
-  .case-intro {
-    font-size: 15px;
-  }
-  .investigation {
-    padding: 16px 13px;
-    margin-top: 16px;
-  }
-  .selector {
-    gap: 5px;
-  }
-  .selector button,
-  .choices button {
-    font-size: 13px;
-    padding: 7px 9px;
-  }
-  .choices button {
-    text-align: left;
-  }
-  .metric-card {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px;
-    padding: 12px 14px;
-  }
-  .metric-card strong {
-    grid-row: 1/3;
-    grid-column: 2;
-  }
-  .order-row {
-    gap: 6px;
-    grid-template-columns: 16px auto 68px;
-  }
-  .order-row span {
-    font-size: 12px;
-  }
-  .track div {
-    font-size: 13px;
-  }
-  .takeaways {
-    gap: 0;
-  }
-  .term {
-    padding: 12px;
-    gap: 3px 6px;
-  }
-  .term strong {
-    font-size: 22px;
-  }
-  .switches {
-    gap: 10px;
-  }
-  .route-view svg text {
-    font-size: 17px;
-  }
-}
-
-/* Lesson 1 keeps the report and the explanation in one reading column. */
+/* Each store tutorial keeps the report and the explanation in one reading column. */
 .stores {
   max-width: 720px;
   margin: 0 auto;
@@ -1243,8 +939,7 @@ footer {
   overflow-wrap: anywhere;
 }
 .handoff {
-  border-top: 1px solid var(--line);
-  padding: 20px 0;
+  padding-top: 16px;
 }
 .handoff > a {
   display: inline-block;
@@ -1286,4 +981,129 @@ footer {
     font-size: 16px;
     min-height: 220px;
   }
+}
+.connections {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.connections li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 18px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.connections li.linked {
+  background: var(--mint);
+  color: #144738;
+}
+.connections li > span {
+  width: 36%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.connections [role="img"] {
+  font-size: 22px;
+  line-height: 1;
+}
+.connections small {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+}
+.definitions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.definitions section {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 18px;
+}
+.definitions h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+.definitions span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.definitions strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1.3;
+}
+.definitions b {
+  display: block;
+  border-top: 1px solid #bdcdc6;
+  margin-top: 12px;
+  padding-top: 12px;
+  color: var(--green);
+}
+.definitions p {
+  font-size: 15px;
+}
+.stores details > summary {
+  overflow-wrap: anywhere;
+}
+.stores footer {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 620px) {
+  .connections li {
+    padding: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .connections li > span {
+    width: 46%;
+  }
+  .connections small:not(:empty) {
+    width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .definitions {
+    grid-template-columns: 1fr;
+  }
+  .definitions section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 14px;
+  }
+  .definitions h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+  .definitions strong {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    font-size: 24px;
+  }
+  .definitions b,
+  .definitions p {
+    grid-column: span 2;
+  }
+  .definitions b {
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+}
+
+.stores button,
+.stores summary,
+#store-sql {
+  scroll-margin-block: 80px 10px;
+}
+.stores .choices button[aria-pressed="true"]:hover {
+  background: #034e42;
 }

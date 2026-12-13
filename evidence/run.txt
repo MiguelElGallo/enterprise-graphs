@@ -6,16 +6,16 @@ stores
 PASS
 
 02_walk
-['node', 'hops', 'simple_paths']
-('eligibleTotal', 1, 1)
-('board', 2, 2)
-('forecast', 2, 2)
+['source', 'report']
+('North total', 'Weekly email')
+('Weekly email', 'Monday slides')
 PASS
 
 03_terms
-Eligible order value — Sum of EUR order amounts for accounts in the chosen eligibility revision.
-Gross order value — Sum of all EUR order amounts, before eligibility filters.
-Ambiguous label. Ask which accounts qualify.
+Weekly email · Sales · €600 · Harbor
+North sales — Weekly sales in euros for stores marked North.
+Company summary · Sales · €1,250 · Harbor, Station, Market
+Company sales — Weekly sales in euros for all stores.
 PASS
 
 04_identity

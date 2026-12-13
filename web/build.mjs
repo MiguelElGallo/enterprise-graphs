@@ -26,16 +26,32 @@ for (const name of files) {
   if (lesson.lab)
     assert(lesson.lab.match(/^labs\/[\w.]+$/) && read(lesson.lab).length);
   if (lesson.tutorial) {
-    assert(lesson.tutorial === "store-report" && id === "01", name);
+    assert(["store-report", "routes", "terms"].includes(lesson.tutorial), name);
+    if (!lesson.setup) {
+      // The runnable file is also the source of the browser example.
+      const parts = read(lesson.lab, "utf8").split("-- Try it");
+      assert(parts.length === 2, name + " needs setup and query");
+      [lesson.setup, lesson.query] = parts.map((part) => part.trim());
+    }
     for (const key of [
       "module",
       "title",
-      "question",
+      "heading",
+      "idea",
+      "explainTitle",
+      "howTitle",
+      "caution",
+      "sqlTitle",
+      "sqlHelp",
+      "trySql",
+      "bridge",
+      "undo",
       "intro",
       "problem",
       "action",
       "setup",
-      "correction",
+      ...(lesson.tutorial === "store-report" ? ["correction"] : []),
+      ...(lesson.tutorial === "routes" ? ["preview"] : []),
       "query",
       "lab",
     ])
@@ -43,9 +59,11 @@ for (const name of files) {
         typeof lesson[key] === "string" && lesson[key].trim(),
         name + " needs " + key,
       );
-    const { check, steps, read } = lesson;
+    const { check, steps } = lesson;
     assert(
-      steps.length && steps.every(Boolean) && read.length >= 2,
+      [steps, lesson.why, lesson.explain].every(
+        (lines) => lines.length && lines.every(Boolean),
+      ) && lesson.read.length >= 2,
       name + " guide",
     );
     assert(
@@ -82,31 +100,9 @@ for (const name of files) {
     name + " table names",
   );
   assert(
-    (lesson.explore || lesson.path?.length === 5) && lesson.read.length >= 2,
+    lesson.path?.length === 5 && lesson.read.length >= 2,
     name + " diagram and reading",
   );
-  if (lesson.explore) {
-    const x = lesson.explore;
-    assert(
-      ["routes", "terms"].includes(x.kind) &&
-        x.title &&
-        x.instruction &&
-        x.sql &&
-        x.bridge,
-      name + " guided example",
-    );
-    assert(
-      x.notes.length >= 2 && x.notes.every(([title, body]) => title && body),
-      name + " notes",
-    );
-    assert(
-      x.check.question &&
-        x.check.options[x.check.correct] &&
-        x.check.options.length >= 2 &&
-        x.check.options.every(([label, reason]) => label && reason),
-      name + " understanding check",
-    );
-  }
   for (const rows of [lesson.expected, lesson.answer]) {
     assert(
       rows.length &&

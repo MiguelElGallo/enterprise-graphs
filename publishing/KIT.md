@@ -27,6 +27,36 @@ Which list decides what counts in one of your reports?
 - Use the [before and after image](week-01.png). Suggested alt text — Moving Station to South reduces the North total from €1,000 to €600. All stores still total €1,250.
 - For a technical source, see [how OpenLineage represents filters](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/). The example assumes exactly one region per store for the week.
 
+## Example post for week 2
+
+**The report is fixed. What about Monday’s slides?**
+
+This week’s North total changed from €1,000 to €600 when we corrected a store’s region. The weekly email uses the North total. Someone copies the email into Monday’s slides.
+
+North total → Weekly email → Monday slides
+
+That’s a directed path. Follow one arrow and you find the email. Stop there and you miss the slides.
+
+Both are worth checking. The arrows alone can’t tell you if anyone has refreshed the figures.
+
+[Trace the number in your browser](https://miguelelgallo.github.io/enterprise-graphs/#w02) or [run the SQL](../labs/02_walk.sql). The example uses fictional reports.
+
+Where does someone on your team still copy numbers by hand?
+
+## Example post for week 3
+
+**Two reports say “Sales”. One shows €600. The other shows €1,250.**
+
+They cover the same week and both are right.
+
+The weekly email counts stores in North. That’s Harbor, with €600. The company summary adds Station’s €400 and Market’s €250.
+
+“Sales” is a label. A definition tells you what counts. I’d give these two figures separate names in a glossary and keep “Sales” as a way to find both.
+
+[Compare the two reports](https://miguelelgallo.github.io/enterprise-graphs/#w03) or [run the SQL](../labs/definitions.sql). The stores are fictional.
+
+If someone asked for sales today, which detail would you need before you could answer?
+
 ## Reusable short-post structure
 
 1. Open with one observable discrepancy and the person who needs to resolve it.
@@ -40,7 +70,7 @@ Which list decides what counts in one of your reports?
 
 | After | Working title | Evidence to assemble |
 |---|---|---|
-| 04 | Why the board and operations disagree about sales | Before/after sums, dependency routes, glossary and record IDs |
+| 04 | Why two reports can disagree about sales | Before/after sums, dependency routes, glossary and record IDs |
 | 08 | Three things a graph can tell you about a metric | A deduction, a failed check and a path with supporting evidence |
 | 12 | Why a catalog cannot tell the whole history of a number | Manifest diff, filter facet, namespaced rows and January replay |
 | 16 | What I would want to see before approving a data change | A transfer case, the visibility test, fan-out measurements and review packet |

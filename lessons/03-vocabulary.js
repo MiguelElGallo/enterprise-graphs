@@ -1,108 +1,75 @@
-import { orders, totals } from "./order-case.js";
-const lookup = `SELECT alias, revision, id, label, scope, eur
-FROM aliases
-JOIN terms USING (id)
-JOIN measurements USING (id)`;
 export default {
   module: "Graph foundations",
-  title: "Business vocabulary",
-  question: "Which “Sales” number belongs on the board?",
-  concept:
-    "Operations and the board both use the label “Sales”. Operations includes every order. The board counts only eligible accounts. Use the same orders from lesson 1 to separate a change in the business definition from a change in the eligibility list.",
-  setup:
-    orders +
-    `
-CREATE TEMP TABLE terms AS FROM (VALUES
- ('E','Eligible order value','Eligible accounts'),
- ('G','Gross order value','All accounts'))
- t(id,label,scope);
-CREATE TEMP TABLE aliases AS FROM (VALUES
- ('E','Sales'), ('G','Sales'), ('E','Board sales'),
- ('G','Operations sales')) t(id,alias);
-CREATE TEMP VIEW totals AS ${totals};
-CREATE TEMP VIEW measurements AS
-SELECT 'E' AS id, revision, eligible_eur AS eur FROM totals
-UNION ALL
-SELECT 'G', revision, all_eur FROM totals;`,
-  tables: ["terms", "aliases", "measurements"],
-  explore: {
-    kind: "terms",
-    title: "Resolve a business term",
-    instruction:
-      "A label is a name. A concept ID identifies the meaning behind it. Choose a label, then switch rule versions. Which IDs and amounts change?",
-    sql: lookup + " ORDER BY revision, alias, id;",
-    notes: [
+  title: "What does “Sales” mean?",
+  tutorial: "terms",
+  intro:
+    "A colleague asks for this week’s sales. The weekly email says €600. The company summary says €1,250.",
+  problem:
+    "You’re looking at the same week, after you corrected Station’s region. Can both numbers be right?",
+  heading: "Two reports for the same week",
+  action: "Show which stores count",
+  undo: "Hide the definitions",
+  idea: "How can both numbers be right?",
+  why: [
+    "The email counts only Harbor, the one store in North. The company summary also counts Station (€400) and Market (€250). Those two stores explain the €650 difference.",
+    "“Sales” is the label. The definition tells you what to count. Two reports can use the same label for different things.",
+  ],
+  check: {
+    situation:
+      "A colleague sends a message asking for “Sales” to put in a presentation. You know the week, but you don’t know which stores the presentation covers.",
+    question: "What would you send back?",
+    options: [
       [
-        "A name is a clue",
-        "A concept has an identity and a definition. A label is a phrase people use to refer to it. In this example E and G are stable concept IDs. Both share the alternative label Sales. A lookup can give multiple valid answers.",
+        "€600, from the weekly email",
+        "That covers North. What if the presentation covers all three stores? Ask which stores to include.",
       ],
       [
-        "From glossary to taxonomy",
-        "A glossary records meanings. A taxonomy organizes concepts. Here both concepts sit under the broader term Order value. SKOS, the Simple Knowledge Organization System, calls the preferred name prefLabel, a synonym altLabel and a parent link broader. Those links organize meaning. SQL calculates the amounts.",
+        "€1,250, from the company summary",
+        "That covers all three stores. The presentation might only cover North. Find out which stores to include.",
       ],
       [
-        "A first step toward an ontology",
-        "An ontology can also specify types, relationships and rules. Start with a competency question, a question the model should answer. For example, “Which eligibility rule was used for this board figure?” Answering it requires a link from the measured value to a rule revision, beyond the label alone.",
+        "Do you mean North or all stores?",
+        "Exactly. Now you can give the figure a clear name. North sales were €600. Company sales were €1,250.",
       ],
     ],
-    check: {
-      question:
-        "The board used v2. Which handoff lets another analyst reproduce the number?",
-      options: [
-        [
-          "E · v2 · €600",
-          "E specifies eligible order value and v2 selects the rule that includes only A. In production, also keep the order snapshot, formula and reporting period.",
-        ],
-        [
-          "Sales · €600",
-          "The number is right, but the label leaves two definitions open and says nothing about the revision.",
-        ],
-        [
-          "G · v2 · €1,250",
-          "This is reproducible for Operations. G includes every account, even though the board uses E.",
-        ],
-      ],
-      correct: 0,
-    },
-    bridge:
-      "The board can now report “Eligible order value, v2, €600”. The €400 drop comes from B, and the affected reports are Board and Forecast. In lesson 4, test whether the same customer number identifies the same company across systems.",
+    correct: 2,
   },
-  predict:
-    "Look up Sales under v1. How many definitions will match, and which one will change under v2?",
-  query:
-    lookup.replace("alias, revision, ", "revision, ") +
-    `
-WHERE lower(alias) = 'sales'
-  AND revision = 'v1'
-ORDER BY id;`,
-  expected: [
-    ["v1", "E", "Eligible order value", "Eligible accounts", 1000],
-    ["v1", "G", "Gross order value", "All accounts", 1250],
+  explainTitle: "How does a glossary prevent this mix-up?",
+  explain: [
+    "The €400 change in Lesson 1 compared North before and after the correction. The €650 gap here compares North with the whole company for the same week.",
+    "A business glossary records what a team means by each term. Give each meaning a clear name and a definition. Keep familiar names like “Sales” so people can still find both entries.",
+    "A graph can connect each report to the definition it uses. If someone renames the email, that connection still tells you which stores count.",
+    "SKOS is a standard for describing concepts and their names. The example glossary uses “North sales” and “Company sales” as preferred names. Both have “Sales” as an alternative name.",
   ],
-  walkthrough:
-    "Join aliases to terms by concept ID, then join each term to its measured values. The measurements view computes both sums from the lesson 1 order rows. The label filter finds the candidate concepts and the revision filter selects the rule version. Open the setup SQL to trace those views back to the original rows.",
-  explain:
-    "The v1 difference of €250 comes from C. That is a comparison between two definitions at the same time. The €400 drop in lesson 1 compares E across two revisions. These comparisons answer different questions.",
-  task: "Give Finance the board figure for v2. Change the lowercase search term to board sales and the revision to v2. Return the revision, concept ID, preferred label, scope and calculated amount.",
-  change: [
-    "'sales'\n  AND revision = 'v1'",
-    "'board sales'\n  AND revision = 'v2'",
+  howTitle: "How can I write a useful definition?",
+  steps: [
+    "Pick a number that appears in two reports. Ask each owner what they count.",
+    "Write down the unit, time period and rule for including a store.",
+    "Give different meanings distinct names. Link each report to the definition its owner confirmed.",
+    "Test the wording with a specific case. Should Station’s €400 count this week?",
   ],
-  answer: [["v2", "E", "Eligible order value", "Eligible accounts", 600]],
-  why: "E under v2 returns €600. For recurring reports, bind the calculation to the approved concept ID and keep the rule revision with the result. A synonym can be changed by an editor.",
+  caution:
+    "For example, North sales means the sum in euros for the week from stores marked North. Station belongs to South. Its €400 counts toward company sales and stays out of North sales.",
+  sqlTitle: "How can SQL look up both meanings?",
+  sqlHelp:
+    "The glossary pairs each report with a name and a rule. The JOIN includes a store when the rule says All or the region matches. The WHERE line looks for a label or a specific name. The query adds up sales for each report. This example only returns definitions with at least one matching store.",
+  trySql:
+    "Run the query for Sales. Replace 'Sales' with 'Company sales' and run it again. How many definitions match now?",
+  bridge:
+    "One name can have two meanings. In Lesson 4, you’ll see what happens when two systems use the same customer number.",
   read: [
     [
-      "W3C · Compare preferred and alternative SKOS labels",
-      "https://www.w3.org/TR/skos-reference/#labels",
+      "DuckDB · Group rows before adding up amounts",
+      "https://duckdb.org/docs/stable/sql/query_syntax/groupby",
     ],
     [
-      "W3C · Look up broader and narrower relationships",
-      "https://www.w3.org/TR/skos-reference/#semantic-relations",
+      "W3C · Preferred and alternative names in SKOS",
+      "https://www.w3.org/TR/skos-primer/#seclabel",
     ],
     [
-      "Stanford · Use competency questions to define scope",
-      "https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html",
+      "Open the example glossary (Turtle)",
+      "https://github.com/MiguelElGallo/enterprise-graphs/blob/main/data/glossary.ttl",
     ],
   ],
-  lab: "labs/03_terms.py",
+  lab: "labs/definitions.sql",
 };
