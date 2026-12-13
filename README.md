@@ -2,16 +2,26 @@
 
 **[Start lesson 1 in your browser →](https://miguelelgallo.github.io/enterprise-graphs/#w01)**
 
-Why did an order metric fall €400 when every order was still there? Follow the missing dependency through 16 hands-on lessons on ontologies and knowledge graphs for enterprise data platforms.
+## Start with the €400 investigation
 
-[![Lesson 1 showing an editable SQL query and two revisions of the order metric](evidence/classroom.png)](https://miguelelgallo.github.io/enterprise-graphs/#w01)
+Finance reports a €400 drop. Operations says no order changed. Use three connected lessons to find the cause, trace who is affected and write a precise answer for the board. Try the controls first. Each lesson also works on its own.
+
+| Lesson | What to try | What you should be able to explain |
+|---|---|---|
+| [01 · Filter dependencies](https://miguelelgallo.github.io/enterprise-graphs/#w01) | Switch the eligibility revision. Duplicate B, then empty the list. | How a table that supplies no euros can change a sum |
+| [02 · Directed paths](https://miguelelgallo.github.io/enterprise-graphs/#w02) | [Follow the arrows](evidence/routes.png) from one to four hops. | Why four routes reach two reports, and why the cycle stops |
+| [03 · Business vocabulary](https://miguelelgallo.github.io/enterprise-graphs/#w03) | [Compare two meanings of Sales](evidence/terms.png) under both versions. | How to identify a measure by definition and rule version |
+
+**Your handoff** — Write one sentence naming the metric, rule version, amount, reason for the change and reports to review. Check it against the explanation at the end of lesson 3.
+
+[![Lesson 1 showing the v2 filter, excluded orders and the eligible total](evidence/classroom.png)](https://miguelelgallo.github.io/enterprise-graphs/#w01)
 
 ## Take your first lesson
 
-1. Read the question and inspect the input tables. Predict the answer.
+1. Explore the visual in lessons 1–3. Open the concept notes, inspect the input tables and predict the SQL result.
 2. Select **Run SQL**. DuckDB-Wasm runs a real query in your browser. Compare the output to the explanation. Open **How to read this query** for a walkthrough.
 3. Try the exercise. Edit the SQL and run it again. **Load solution** inserts a worked example. **Reset** restores the starter SQL.
-4. Follow a reading link or move to the next lesson. Completion marks stay in this browser. Edits last while the tab stays open.
+4. Try the short understanding check in the first three lessons. Each choice gives feedback. Follow a reading link or move to the next lesson. Completion marks stay in this browser. Edits last while the tab stays open.
 
 There is no sign-in or local installation. A recent browser with WebAssembly and JavaScript is required. The initial download includes about 8 MB of compressed database code. The examples use synthetic data. Basic familiarity with tables and SQL helps.
 
