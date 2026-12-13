@@ -18,7 +18,7 @@ The report runs in DuckDB-Wasm in your browser. You can finish without writing S
 
 | Lesson | What you do | Take it with you |
 |---|---|---|
-| [2 · Which reports need a check?](https://miguelelgallo.github.io/enterprise-graphs/#w02) | Follow the North total into a weekly email and Monday’s slides. Decide whether to check a new briefing. | [Report map](evidence/routes.png) · [Runnable SQL](labs/02_walk.sql) |
+| [2 · Which reports need a check?](https://miguelelgallo.github.io/enterprise-graphs/#w02) | Follow the North total into a weekly email and Monday’s slides. Check which copy still shows the old amount. | [Report map](evidence/routes.png) · [Runnable SQL](labs/02_walk.sql) |
 | [3 · What does “Sales” mean?](https://miguelelgallo.github.io/enterprise-graphs/#w03) | Compare what each report counts. Decide how to answer a request for “Sales”. | [Comparison](evidence/terms.png) · [Runnable SQL](labs/definitions.sql) · [SKOS glossary](data/glossary.ttl) |
 
 All three lessons include an explanation, a workplace checklist and optional SQL. A correct answer to the practice question saves your progress. [About this course](https://miguelelgallo.github.io/enterprise-graphs/about.html) explains how the examples run.

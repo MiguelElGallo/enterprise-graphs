@@ -6,7 +6,7 @@ Sales records provide the amounts. The store list controls which records enter t
 
 ## Where can that number travel?
 
-The weekly email takes a number from the North report. Monday’s slides take it from the email. Each arrow describes a single step. Follow both to find the slides. A path tells you where to check. You still need to open a report to see which version of the number it contains. See the [NetworkX guide to paths](https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html).
+The weekly email takes a number from the North report. Monday’s slides take it from the email. Each arrow describes a single step. Follow both to find the slides. The company summary gets its number from the total for all stores. A change to North alone cannot reach that summary. A path tells you where to check. You still need to open a report to see which version of the number it contains. See the [NetworkX guide to paths](https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html).
 
 ## What identifies the meaning?
 

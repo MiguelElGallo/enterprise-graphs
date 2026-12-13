@@ -37,7 +37,9 @@ North total → Weekly email → Monday slides
 
 That’s a directed path. Follow one arrow and you find the email. Stop there and you miss the slides.
 
-Both are worth checking. The arrows alone can’t tell you if anyone has refreshed the figures.
+Both are worth checking. In this example, the email already shows €600. The slides still show €1,000.
+
+What about the company summary? It includes all stores. Station’s €400 still counts, whichever region it belongs to.
 
 [Trace the number in your browser](https://miguelelgallo.github.io/enterprise-graphs/#w02) or [run the SQL](../labs/02_walk.sql). The example uses fictional reports.
 

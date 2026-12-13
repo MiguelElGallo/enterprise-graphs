@@ -108,8 +108,8 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <p><strong>Post</strong> the before and after totals. Ask readers which records they would check if North looked wrong again.</p>
 <h3 id="w02"><span>02</span> Which reports need a check?</h3>
 <p>You corrected Station’s region. The North report for the same week now shows €600 instead of €1,000. Someone may have copied the earlier total.</p>
-<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Trace the North total</a></strong>. Read each arrow from left to right. Where does Monday’s presentation get its number?</p>
-<p><strong>Check your reasoning.</strong> The North total goes into the weekly email. The slides use that email. Check both. The company summary uses all stores, so this correction leaves its total unchanged. A directed path shows where to look. Open the reports to see which figures they actually contain.</p>
+<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Check the email and slides</a></strong>. Start with the total that changed. Follow its arrows down to the reports that use it. Which copy still shows €1,000?</p>
+<p><strong>Check your reasoning.</strong> Station’s €400 counts in company sales whether the store is in North or South. Only the North total changed. Its directed path leads to the weekly email and then to Monday’s slides. Check both copies. The email already shows €600. The slides still show €1,000 and need an update.</p>
 <p><strong>Try it at work.</strong> Find one number copied into slides from an email or spreadsheet. Record every step between the source and the presentation.</p>
 <p><strong>Reproduce the result</strong> with <a href="labs/02_walk.sql">the recursive SQL</a> or <code>uv run --locked run.py 2</code>. Change the starting point to All stores. Read about <a href="https://duckdb.org/docs/stable/sql/query_syntax/with">following paths in DuckDB</a>.</p>
 <p><strong>Post</strong> the chain of arrows. Ask readers which copies a data catalog might miss.</p>
@@ -124,7 +124,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <h2>Which inputs can change a number?</h2>
 <p>Sales records provide the amounts. The store list controls which records enter the sum. A useful map shows both roles. See how <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">OpenLineage describes direct and indirect inputs</a>, including the use of a field in a filter.</p>
 <h2>Where can that number travel?</h2>
-<p>The weekly email takes a number from the North report. Monday’s slides take it from the email. Each arrow describes a single step. Follow both to find the slides. A path tells you where to check. You still need to open a report to see which version of the number it contains. See the <a href="https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html">NetworkX guide to paths</a>.</p>
+<p>The weekly email takes a number from the North report. Monday’s slides take it from the email. Each arrow describes a single step. Follow both to find the slides. The company summary gets its number from the total for all stores. A change to North alone cannot reach that summary. A path tells you where to check. You still need to open a report to see which version of the number it contains. See the <a href="https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html">NetworkX guide to paths</a>.</p>
 <h2>What identifies the meaning?</h2>
 <p>The word “Sales” can describe more than one measure. In the <a href="data/glossary.ttl">store glossary</a>, the two concepts have distinct identifiers. Both use “Sales” as an alternative name. The <a href="https://www.w3.org/TR/skos-primer/#seclabel">SKOS primer</a> explains how to give a concept several names while keeping its identity.</p></section>
 <section id="kit"><header>Editorial resources</header><h1>The publishing kit</h1>
@@ -168,7 +168,8 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <p>This week’s North total changed from €1,000 to €600 when we corrected a store’s region. The weekly email uses the North total. Someone copies the email into Monday’s slides.</p>
 <p>North total → Weekly email → Monday slides</p>
 <p>That’s a directed path. Follow one arrow and you find the email. Stop there and you miss the slides.</p>
-<p>Both are worth checking. The arrows alone can’t tell you if anyone has refreshed the figures.</p>
+<p>Both are worth checking. In this example, the email already shows €600. The slides still show €1,000.</p>
+<p>What about the company summary? It includes all stores. Station’s €400 still counts, whichever region it belongs to.</p>
 <p><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Trace the number in your browser</a> or <a href="labs/02_walk.sql">run the SQL</a>. The example uses fictional reports.</p>
 <p>Where does someone on your team still copy numbers by hand?</p>
 <h2>Example post for week 3</h2>

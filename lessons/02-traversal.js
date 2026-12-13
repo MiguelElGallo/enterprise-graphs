@@ -3,56 +3,62 @@ export default {
   title: "Which reports need a check?",
   tutorial: "routes",
   intro:
-    "You corrected Station’s region. The North report now shows €600 instead of €1,000 for the same week. The sales records stayed the same.",
+    "You corrected Station’s region from North to South. North’s total for the week dropped from €1,000 to €600.",
   problem:
-    "You have three reports to review before Monday’s meeting. Which ones could still show the old North total?",
-  heading: "This week’s reports",
-  action: "Trace the North total",
-  undo: "Hide the connections",
-  preview: "SELECT source, report FROM links ORDER BY source, report;",
-  idea: "How did the number reach the slides?",
+    "Which reports might still show €1,000? Follow each arrow from a number to the report that uses it.",
+  heading: "Where each number goes",
+  action: "Check the email and slides",
+  undo: "Hide the saved amounts",
+  preview: "SELECT source, report FROM links;",
+  idea: "Why check two reports if only one was wrong?",
   why: [
-    "The weekly email takes its number from the North total. The person making Monday’s slides copies the number from the email.",
-    "A sequence of arrows like this is a directed path. Follow the arrows from a number to find where people use it.",
+    "Someone copied €1,000 from the weekly email into Monday’s slides. Later, the author corrected the email to €600. The slides still contain the earlier copy.",
+    "Follow the arrows from North through the email to the slides. That sequence is a directed path. It tells you where the old number could have gone. Opening each copy tells you whether it still needs fixing.",
+    "The company summary uses a different number. It counts every store, so the change to Station’s region cannot change that total.",
   ],
   check: {
     situation:
-      "A colleague copies Monday’s slides into a briefing for the director. Nobody has checked the briefing yet.",
-    question: "Should you check the briefing too?",
+      "Next week, Station records a €50 sale twice. Station is in South. You remove the extra €50. Which total changes, and where does that number go?",
+    question: "Which reports need a check this time?",
     options: [
       [
-        "Yes, it uses the slides",
-        "Exactly. The number can travel one step further, from the slides to the briefing. Check the briefing for the old €1,000.",
+        "The weekly email and Monday’s slides",
+        "Those two copies use North’s total. Station is in South, so its sales never entered that total. Which report includes every store?",
       ],
       [
-        "No, it never reads the North total directly",
-        "The slides could still contain €1,000. If someone copied them, where else could that old number appear?",
+        "The company summary only",
+        "Exactly. Company sales fall by €50 because they include Station. North sales stay the same because Station is in South. Only the company summary uses the figure that changed.",
+      ],
+      [
+        "The email, the slides and the company summary",
+        "The company summary includes Station, so check it. Would removing a sale in South change the North total used by the email and slides?",
       ],
     ],
-    correct: 0,
+    correct: 1,
   },
-  explainTitle: "How do I read these arrows?",
+  explainTitle: "What do the arrows mean?",
   explain: [
-    "Read each row from left to right. The item on the left supplies a number to the report on the right. Following one arrow is one step, often called a hop.",
-    "From the North total, the weekly email is one hop away. Monday’s slides are two hops away. To find the source of the figure on the slides, follow those same connections backwards.",
-    "The company summary starts from all stores. Correcting Station’s region leaves that total at €1,250.",
+    "Each box represents a total or a report. In a graph, that’s a node. Each arrow describes a relationship between two nodes. Here it means “supplies this number to”.",
+    "North supplies the email directly. The slides use North indirectly, through the email. Each arrow is one step, or hop. The email is one hop from North and the slides are two.",
+    "The company summary has its own source. There’s no path from the North total to that summary. If you also put North’s figure in the summary, you’d add an arrow and include it in your check.",
+    "In a real dashboard, trace the specific figure. An email can contain both totals. If the slides copy only the company figure, a correction to North alone cannot affect that copy.",
   ],
-  howTitle: "How can I check reports at work?",
+  howTitle: "How do I decide what to check at work?",
   steps: [
-    "Write down the old number, the corrected number and the period they cover.",
-    "Find the reports that use the number. Ask who copies them into emails, slides or spreadsheets.",
-    "Follow each new connection. Keep a list so you only check each report once.",
-    "Open each report and verify its value and date before you send a correction.",
+    "Identify the figure that changed. Write down its old value, new value and reporting period.",
+    "Find every report that uses that figure. Ask who copies it into an email, spreadsheet or slide deck.",
+    "Follow those copies until you find no new destinations. Record each destination once.",
+    "Open each destination and compare the figure for the same period. Correct only the copies that are out of date.",
   ],
   caution:
-    "A connection tells you where to look. A report might already show the corrected number. An undocumented copy could also be missing from the map.",
-  sqlTitle: "How can SQL follow a path?",
+    "A missing arrow can also mean nobody recorded the connection. Ask the report owner about manual copies before you rule out a report.",
+  sqlTitle: "How does SQL find the copies?",
   sqlHelp:
-    "The links table stores one arrow per row. The first SELECT finds the weekly email. The JOIN finds reports that use that email. DuckDB repeats this step until it finds no new links. UNION discards repeated pairs.",
+    "Each row in links is an arrow. The first SELECT finds the weekly email. The JOIN then looks for reports that use the email. UNION drops repeated links, so the search stops when no new links appear. The final SELECT shows the amounts saved in those reports.",
   trySql:
-    "Run the query. Replace North total with All stores and run again. Which report remains?",
+    "Run the query and compare the saved amounts with €600. Then replace 'North total' with 'All stores'. Which report do you find, and does it show €1,250?",
   bridge:
-    "The weekly email and company summary both call their number “Sales”. Next, you’ll find out why the amounts differ.",
+    "The weekly email shows €600 and the company summary shows €1,250. Both use the label “Sales”. How would you tell a colleague which number to use?",
   read: [
     [
       "DuckDB · Follow paths with recursive queries",
