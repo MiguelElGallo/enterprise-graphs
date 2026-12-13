@@ -1,4 +1,11 @@
 import {
+  escapeText as esc,
+  investigation,
+  checkpoint,
+  attachCheck,
+  attachVisual,
+} from "./explore.js";
+import {
   EditorView,
   keymap,
   lineNumbers,
@@ -25,12 +32,6 @@ let current,
   result,
   input,
   goal;
-const esc = (v) =>
-  String(v)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 const href = (l) => "#w" + l.id;
 const solution = (l) => l.query.replace(l.change[0], () => l.change[1]);
 const saveKey = "enterprise-graphs:exercises:v1";
@@ -111,7 +112,10 @@ function draw() {
   $("#lesson").innerHTML = `
     <div class="meta"><span>LESSON ${l.id}</span><i>/</i>${esc(l.module)}</div>
     <h1>${esc(l.question)}</h1>
-    <div class="intro"><p>${esc(l.concept)}</p>
+    ${
+      l.explore
+        ? investigation(l)
+        : `<div class="intro"><p>${esc(l.concept)}</p>
       <figure aria-label="Relationship diagram">${l.path
         .map((v, i) =>
           i % 2
@@ -119,7 +123,8 @@ function draw() {
             : `<b>${esc(v)}</b>`,
         )
         .join("")}</figure>
-    </div>
+    </div>`
+    }
     <section class="work"><div class="prompt"><strong>Predict</strong><span>${esc(l.predict)}</span></div>
     <div class="bench">
      <section class="query"><div class="bar"><span class="sqltitle">SQL editor</span><button id="reset">Reset</button><button id="run" disabled>▶ &nbsp;Run SQL</button></div>
@@ -140,6 +145,7 @@ function draw() {
       <div class="actions"><button id="practice">Edit the query ↑</button><button id="solve">Load solution</button></div>
       <p class="note">Run your edit to check it. Matching the exercise result marks this lesson complete on this device.</p>
     </section>
+    ${l.explore ? checkpoint(l.explore) : ""}
     <section class="reading"><h2>Further reading</h2>
       ${l.read.map(([label, url]) => `<a target="_blank" rel="noopener" href="${esc(url)}">${esc(label)} ↗</a>`).join("")}
       ${l.lab ? `<a target="_blank" rel="noopener" href="${repo}/blob/main/${l.lab}">Companion lab · ${l.lab.split("/")[1]} ↗</a>` : ""}
@@ -147,6 +153,7 @@ function draw() {
     <div class="pager">${prev ? `<a href="${href(prev)}">← Previous lesson</a>` : "<span></span>"}
     ${next ? `<a href="${href(next)}">Next · ${esc(next.title)} →</a>` : '<a href="guide.html#research">Explore the research →</a>'}</div>
     <footer>Synthetic data · SQL runs in this tab · <a href="assets/NOTICES.txt">Software credits</a></footer>`;
+  if (l.explore) attachCheck(l.explore);
   view = new EditorView({
     parent: $("#editor"),
     state: EditorState.create({ doc: drafts.get(l.id) ?? l.query, extensions }),
@@ -304,6 +311,8 @@ function failure(err) {
   $("#report").textContent = err.message || String(err);
   $("#state").textContent = "Run to restart";
   $("#state").className = "state";
+  if (!input.length && current.explore)
+    $("#explorer").textContent = "Run SQL to retry the demonstration.";
   if (!input.length)
     $("#pane").textContent =
       "Could not load tables. Check your connection and retry.";
@@ -317,6 +326,10 @@ async function prepare() {
         name,
         await engine.execute(current, "SELECT * FROM " + name + " LIMIT 8"),
       ]);
+    }
+    if (current.explore) {
+      const visual = await engine.execute(current, current.explore.sql);
+      attachVisual(current.explore.kind, visual);
     }
     return result;
   }, 15000);

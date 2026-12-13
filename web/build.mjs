@@ -44,9 +44,31 @@ for (const name of files) {
     name + " table names",
   );
   assert(
-    lesson.path.length === 5 && lesson.read.length >= 2,
+    (lesson.explore || lesson.path?.length === 5) && lesson.read.length >= 2,
     name + " diagram and reading",
   );
+  if (lesson.explore) {
+    const x = lesson.explore;
+    assert(
+      ["orders", "routes", "terms"].includes(x.kind) &&
+        x.title &&
+        x.instruction &&
+        x.sql &&
+        x.bridge,
+      name + " guided example",
+    );
+    assert(
+      x.notes.length >= 2 && x.notes.every(([title, body]) => title && body),
+      name + " notes",
+    );
+    assert(
+      x.check.question &&
+        x.check.options[x.check.correct] &&
+        x.check.options.length >= 2 &&
+        x.check.options.every(([label, reason]) => label && reason),
+      name + " understanding check",
+    );
+  }
   for (const [label, url] of lesson.read)
     assert(label && new URL(url).protocol === "https:");
   if (lesson.lab)

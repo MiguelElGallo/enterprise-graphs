@@ -1,6 +1,6 @@
 # Add a browser experiment
 
-A lesson is a JavaScript file that exports a data object. The framework owns the database, editor, navigation, progress, result tables and checks. To add the next lesson, copy [01-filters.js](lessons/01-filters.js) to `lessons/17-your-topic.js`. Choose the next unused two-digit number. Do not renumber published lessons because their URLs and progress keys use this number.
+A lesson is a JavaScript file that exports a data object. The framework owns the database, editor, navigation, progress, result tables and checks. To add the next lesson, copy [08-evidence.js](lessons/08-evidence.js) to `lessons/17-your-topic.js`. Choose the next unused two-digit number. Do not renumber published lessons because their URLs and progress keys use this number.
 
 ## Edit one file
 
@@ -15,6 +15,12 @@ A lesson is a JavaScript file that exports a data object. The framework owns the
 | read, lab | Include at least two pairs of link titles and HTTPS URLs. A companion filename such as labs/01_filter.sql is optional. |
 
 The checker compares all result values, including duplicate rows, in column order and ignores row order and column labels. Values use their displayed string form, with null kept distinct. Different correct SQL can pass. A worked solution can earn a completion mark. This is a practice tool, so never put assessment secrets in the bundle.
+
+## Optional guided cases
+
+Lessons 1–3 use an `explore` block in place of the five-part `path`. [Filter dependencies](lessons/01-filters.js) shows the required fields. The framework executes `explore.sql` once against the lesson setup. The controls select from the returned rows. The editable query stays independent, so exploring never overwrites student edits. The short check offers feedback without changing the SQL completion mark.
+
+The three renderers in [explore.js](web/explore.js) expect the specific order, route and vocabulary columns used by those cases. Keep each result under 100 rows. Use a simple path for a different dataset or add a renderer and its browser coverage for a new visual. The common [order facts and metric query](lessons/order-case.js) provide the same rule revisions to lessons 1 and 3. Files without a numeric prefix do not create navigation entries.
 
 ## Build and preview
 
