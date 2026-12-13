@@ -31,8 +31,8 @@ For a longer article every fourth week, combine the preceding experiments into o
 | Week | One idea | What readers can take away |
 |---|---|---|
 | [01](#w01) | Report dependencies | A working sales report and a checklist for investigating changes |
-| [02](#w02) | Graph traversal | A recursive query that stops on cycles |
-| [03](#w03) | Business vocabulary | A SKOS glossary that flags an ambiguous label |
+| [02](#w02) | Directed paths | A map showing where a corrected number might still appear |
+| [03](#w03) | Business vocabulary | A glossary and an example that calculates two meanings of “Sales” |
 | [04](#w04) | Entity identity | An RDF identifier and round-trip test |
 | [05](#w05) | Ontology inference | An OWL rule demonstration with three deductions |
 | [06](#w06) | Data validation | A reusable SHACL owner check |
@@ -67,31 +67,35 @@ You manage North. Someone listed Station under North even though the store belon
 
 <a id="w02"></a>
 
-### 02 · How many dashboards should we warn?
+### 02 · Which reports need a check?
 
-**Learn** directed edges, reachability, hop count and cycles. An arrow goes from the influencing input to the affected output. Ownership has a different meaning.
+You corrected Station’s region. The North report for the same week now shows €600 instead of €1,000. Someone may have copied the earlier total.
 
-**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w02)** · Companion lab `uv run --locked run.py 2` with [recursive SQL](labs/02_walk.sql) and the [edge list](data/edges.csv). The query deliberately adds one reverse edge to test a cycle.
+**[Trace the North total](https://miguelelgallo.github.io/enterprise-graphs/#w02)**. Read each arrow from left to right. Where does Monday’s presentation get its number?
 
-**Check** that board and forecast are two hops away, each with two simple paths. Remove the added reverse edge. Forecast loses one route. Finance stays out of the result.
+**Check your reasoning.** The North total goes into the weekly email. The slides use that email. Check both. The company summary uses all stores, so this correction leaves its total unchanged. A directed path shows where to look. Open the reports to see which figures they actually contain.
 
-**Post** a sketch of the two ways to reach board. Explain why counting routes can double-count readers. Ask what belongs in a change notification.
+**Try it at work.** Find one number copied into slides from an email or spreadsheet. Record every step between the source and the presentation.
 
-**Read** the graph traversal examples in [DuckDB WITH](https://duckdb.org/docs/lts/sql/query_syntax/with).
+**Reproduce the result** with [the recursive SQL](labs/02_walk.sql) or `uv run --locked run.py 2`. Change the starting point to All stores. Read about [following paths in DuckDB](https://duckdb.org/docs/stable/sql/query_syntax/with).
+
+**Post** the chain of arrows. Ask readers which copies a data catalog might miss.
 
 <a id="w03"></a>
 
-### 03 · Sales means two things. Which one goes on the board?
+### 03 · What does “Sales” mean?
 
-**Learn** to start ontology design with questions the model must answer, known as competency questions. Use SKOS to organize business terms, synonyms and broader concepts.
+The weekly email shows €600. The company summary shows €1,250. Both use the label “Sales” for the same week.
 
-**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w03)** · Companion lab `uv run --locked run.py 3` with the [glossary](data/glossary.ttl) and [label lookup](labs/03_terms.py). Decide which accounts count before selecting a metric.
+**[Compare the definitions](https://miguelelgallo.github.io/enterprise-graphs/#w03)**. Reveal the stores behind each figure. What question would you ask before sending someone a sales number?
 
-**Check** that Sales resolves to two concepts. Give just one concept the alternative label Board sales and query that label. Predict which original assertion will fail.
+**Check your reasoning.** North sales include only Harbor. Company sales include all three stores. Station and Market account for the €650 difference. In Lesson 1 the €400 change compared the same report before and after the correction.
 
-**Post** both definitions, each with its inclusion rule and number. Invite readers to supply the question that resolves the ambiguity. Keep the glossary distinct from the SQL formula.
+**Try it at work.** Choose a label that appears on two dashboards. Write a definition for each figure, including the time period, unit and rule for what counts. Ask the report owners to confirm both.
 
-**Read** [Ontology Development 101, step 1](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html) and [SKOS, sections 5 and 8](https://www.w3.org/TR/skos-reference/).
+**Reproduce the result** with [the lookup query](labs/definitions.sql). Run `uv run --locked run.py 3` to check the [glossary](data/glossary.ttl) against the query using [Python](labs/03_terms.py). Read about [preferred and alternative names in SKOS](https://www.w3.org/TR/skos-primer/#seclabel).
+
+**Post** the two definitions beside their totals. Ask readers which words they would add to make each title clear.
 
 <a id="w04"></a>
 

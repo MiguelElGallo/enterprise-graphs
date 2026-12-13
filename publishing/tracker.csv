@@ -1,7 +1,7 @@
 Week,Question,Command,Target date,Version,My prediction,Result,Counterexample,Review,Published URL,Reader feedback
 01,Which stores count?,uv run --locked run.py 1,,,,,,,,
-02,How many dashboards should we warn?,uv run --locked run.py 2,,,,,,,,
-03,Sales means two things. Which one goes on the board?,uv run --locked run.py 3,,,,,,,,
+02,Which reports need a check?,uv run --locked run.py 2,,,,,,,,
+03,What does “Sales” mean?,uv run --locked run.py 3,,,,,,,,
 04,Is customer 42 the same in billing and CRM?,uv run --locked run.py 4,,,,,,,,
 05,Can the graph answer a question we never stored?,uv run --locked run.py 5,,,,,,,,
 06,Can an unowned metric pass a release check?,uv run --locked run.py 6,,,,,,,,

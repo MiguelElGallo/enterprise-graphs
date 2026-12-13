@@ -44,7 +44,7 @@ def reported(page: Page, message: str):
     assert message in report, (page.url, report)
 
 
-def stores(page: Page):
+def tutorial(page: Page, index: int):
     move = page.locator("#move")
     progress = page.locator("progress")
     previous = int(progress.get_attribute("value") or 0)
@@ -52,133 +52,171 @@ def stores(page: Page):
     def check_report(fixed: bool):
         page.wait_for_selector("#move:enabled")
         assert page.locator("#more").is_visible() == fixed
-        assert page.locator("#store-list tr").all_inner_texts() == [
-            "Harbor\tNorth\t€600",
-            "Station\t" + ("South" if fixed else "North") + "\t€400",
-            "Market\tSouth\t€250",
-        ]
-        assert page.locator("#company").inner_text() == "€1,250"
-        assert page.locator("#north").text_content() == (
-            "€1,000 €600" if fixed else "€1,000"
-        )
         assert not page.locator("#store-sql").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if index == 1:
+            assert page.locator("#store-list tr").all_inner_texts() == [
+                "Harbor\tNorth\t€600",
+                "Station\t" + ("South" if fixed else "North") + "\t€400",
+                "Market\tSouth\t€250",
+            ]
+            assert page.locator("#company").inner_text() == "€1,250"
+            assert page.locator("#north").text_content() == (
+                "€1,000 €600" if fixed else "€1,000"
+            )
+        if index == 2:
+            assert sorted(page.locator(".connections b").all_inner_texts()) == [
+                "Company summary",
+                "Monday slides",
+                "Weekly email",
+            ]
+            assert page.locator(".linked b").all_inner_texts() == (
+                ["Weekly email", "Monday slides"] if fixed else []
+            )
+            assert page.locator(".connections [role=img]").count() == (
+                3 if fixed else 0
+            )
+        if index == 3:
+            assert page.locator(".definitions strong").all_inner_texts() == [
+                "€600",
+                "€1,250",
+            ]
+            assert page.locator(".definitions b").all_inner_texts() == (
+                ["North sales", "Company sales"] if fixed else []
+            )
+            assert page.locator(".definitions p").all_inner_texts() == (
+                ["Harbor", "Harbor, Station, Market"] if fixed else []
+            )
 
     check_report(False)
     move.press("Enter")
     check_report(True)
-    assert "€400" in page.locator("#outcome").inner_text()
-    assert "dependency" in page.locator(".idea").inner_text()
-    page.locator('[data-choice="0"]').click()
-    assert "amounts" in page.locator("#feedback.retry").inner_text()
-    assert progress.get_attribute("value") == str(previous)
-    assert not page.locator(".handoff").is_visible()
-    page.locator('[data-choice="1"]').click()
-    assert "Harbor" in page.locator("#feedback.right").inner_text()
-    assert progress.get_attribute("value") == str(previous or 1)
-    assert page.locator('.handoff a[href="#w02"]').is_visible()
+    assert ["dependency", "directed path", "label"][index - 1] in page.locator(
+        ".idea"
+    ).inner_text()
+    expected_choice = [1, 0, 2][index - 1]
+    choices = page.locator("[data-choice]")
+    for n in range(choices.count()):
+        if n != expected_choice:
+            choices.nth(n).click()
+            assert page.locator("#feedback.retry").inner_text()
+            assert progress.get_attribute("value") == str(previous)
+            assert not page.locator(".handoff").is_visible()
+    choices.nth(expected_choice).click()
+    assert f"finished Lesson {index}" in page.locator("#feedback.right").inner_text()
+    assert progress.get_attribute("value") == str(max(previous, index))
+    assert page.locator(f'.handoff a[href="#w{index + 1:02}"]').is_visible()
+    choices.nth((expected_choice + 1) % choices.count()).click()
+    assert page.locator(".handoff").is_visible()
+    assert progress.get_attribute("value") == str(max(previous, index))
+    choices.nth(expected_choice).click()
     for name in ["graph", "workplace", "reference"]:
         page.locator(f"#{name} > summary").click()
         assert page.locator(f"#{name} p").first.is_visible()
-    assert page.locator(".store-graph b").all_inner_texts() == [
-        "Sales records",
-        "Store list",
-    ]
+    assert page.locator('#more a[href^="https:"]').count() >= 2
+    if index == 1:
+        assert page.locator(".store-graph b").all_inner_texts() == [
+            "Sales records",
+            "Store list",
+        ]
     page.locator(".setup summary").click()
-    assert "UPDATE regions" in page.locator(".setup pre").inner_text()
+    assert ["UPDATE regions", "TABLE links", "TABLE glossary"][
+        index - 1
+    ] in page.locator(".setup pre").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     editor = page.locator("#store-sql")
-    north = editor.input_value()
-    for query, amount in [
-        (north, "600"),
+    starter = editor.input_value()
+    company = [
+        "Company summary",
+        "Sales",
+        "Company sales",
+        "1250",
+        "Harbor, Station, Market",
+    ]
+    source, replacement, start_rows, edit_rows = [
+        ("North", "South", [["600"]], [["650"]]),
+        (
+            "North total",
+            "All stores",
+            [["North total", "Weekly email"], ["Weekly email", "Monday slides"]],
+            [["All stores", "Company summary"]],
+        ),
+        (
+            "'Sales'",
+            "'Company sales'",
+            [["Weekly email", "Sales", "North sales", "600", "Harbor"], company],
+            [company],
+        ),
+    ][index - 1]
+    report = page.locator("#example").inner_text()
+    for query, rows in [
+        (starter, start_rows),
         ("SELECT FROM ;", None),
-        (north.replace("North", "South"), "650"),
+        (starter.replace(source, replacement), edit_rows),
     ]:
         editor.fill(query)
         page.locator("#run").click()
         page.wait_for_selector("#run:enabled")
-        if amount:
-            assert page.locator("#sql-result td").inner_text() == amount
+        if rows:
+            actual = page.locator("#sql-result tbody tr").evaluate_all(
+                "rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))"
+            )
+            assert actual == rows, (page.url, actual)
         else:
             assert "Error" in page.locator("#sql-result").inner_text()
-        assert page.locator("#north").text_content() == "€1,000 €600"
+        assert page.locator("#example").inner_text() == report
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#reset").click()
-    assert editor.input_value() == north
+    assert editor.input_value() == starter
     assert not page.locator("#sql-result").inner_text()
+    with page.expect_download() as downloaded:
+        page.locator("#reference a[download]").click()
+    lab = ["stores.sql", "02_walk.sql", "definitions.sql"][index - 1]
+    assert downloaded.value.path().read_bytes() == (Path("labs") / lab).read_bytes()
     move.click()
     check_report(False)
-    assert progress.get_attribute("value") == str(previous or 1)
-    print("1", page.title(), "passed", flush=True)
+    assert progress.get_attribute("value") == str(max(previous, index))
+    print(index, page.title(), "passed", flush=True)
 
 
-def explore(page: Page, index: int):
-    def pick(option: str):
-        button = page.locator(f'[data-option="{option}"]')
-        button.click()
-        assert button.get_attribute("aria-pressed") == "true"
-
-    if index == 2:
-        for depth, paths, edges in [(1, 0, 1), (2, 2, 3), (3, 4, 5), (4, 4, 5)]:
-            pick(str(depth))
-            assert page.locator(".path-row").count() == paths
-            assert page.locator("svg .reached").count() == edges
-            for row in page.locator(".path-row").all_inner_texts():
-                nodes = row.split(" → ")
-                assert len(nodes) == len(set(nodes))
-            if depth > 1:
-                assert "2 reports" in page.locator(".route-view strong").inner_text()
-    if index == 3:
-        for revision, eligible in [("v1", "€1,000"), ("v2", "€600")]:
-            pick(revision)
-            for label, totals in [
-                ("Sales", [eligible, "€1,250"]),
-                ("Board sales", [eligible]),
-                ("Operations sales", ["€1,250"]),
-            ]:
-                pick(label)
-                assert page.locator(".term strong").all_inner_texts() == totals
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator(".trace summary").click()
-    assert "SELECT" in page.locator(".trace pre").inner_text()
-    page.locator(".trace summary").click()
-    for note in page.locator(".takeaways details").all():
-        note.locator("summary").click()
-        assert note.locator("p").is_visible()
-        note.locator("summary").click()
-    for choice in range(3):
-        page.locator(f'[data-choice="{choice}"]').click()
-        assert page.locator("#feedback").get_attribute("class") == (
-            "right" if choice == {2: 2, 3: 0}[index] else "retry"
-        )
-    assert page.locator("#output").is_disabled()
-
-
-def verify_case(page: Page, index: int):
-    # Test the business conclusion with SQL independent of the supplied solution.
-    queries = {
-        2: (
-            """WITH RECURSIVE paths(node, seen) AS (
-           SELECT 'rule',['rule'] UNION ALL
-           SELECT dst, list_append(seen,dst) FROM paths JOIN edges ON node=src
-           WHERE kind <> 'ownedBy' AND NOT (src='board' AND dst='forecast')
-           AND NOT list_contains(seen,dst))
-           SELECT node,count(*) FROM paths WHERE node IN ('board','forecast')
-           GROUP BY node ORDER BY node""",
-            [["board", "2"], ["forecast", "1"]],
-        ),
-        3: (
-            "SELECT id, revision, eur FROM measurements WHERE id='E' AND revision='v2'",
-            [["E", "v2", "600"]],
-        ),
-    }
-    query, expected = queries[index]
-    sql(page, query)
-    reported(page, "differs")
-    actual = page.locator("#pane tbody tr").evaluate_all(
-        "rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))"
-    )
-    assert actual == expected, (index, actual)
-    page.locator("#reset").click()
+def keyboard_navigation(page: Page, url: str):
+    for width, height in [(320, 568), (568, 320)]:
+        page.set_viewport_size({"width": width, "height": height})
+        for i in [1, 2, 3]:
+            page.goto(url + f"#w{i:02}")
+            page.locator(f'nav [href="#w{i:02}"][aria-current]').wait_for(
+                state="attached"
+            )
+            page.wait_for_selector("#move:enabled")
+            page.locator("#menu").press("Enter")
+            page.locator("nav a").first.press("Escape")
+            assert page.locator("#menu:focus").count() == 1
+            page.keyboard.press("Enter")
+            page.locator(".links a").last.press("Tab")
+            assert not page.locator("#outline").is_visible()
+            assert page.locator("#move:focus").count() == 1
+            page.keyboard.press("Enter")
+            page.locator("#more").wait_for()
+            for button in ["#move", "#run"]:
+                if button == "#run":
+                    page.locator("#reference > summary").press("Enter")
+                    page.locator("#run").press("Enter")
+                    page.locator("#sql-result table").wait_for()
+                assert page.locator(button + ":focus").count() == 1
+                assert page.locator(button).evaluate("""e => {
+                  const r=e.getBoundingClientRect()
+                  return r.top >= document.querySelector("header").getBoundingClientRect().bottom && r.bottom <= innerHeight+1
+                }"""), (width, i, button)
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                )
+            if i < 3:
+                page.locator("[data-choice]").nth([1, 0][i - 1]).press("Enter")
+                page.locator(".handoff a").press("Enter")
+                page.locator(f'nav [href="#w{i + 1:02}"][aria-current]').wait_for(
+                    state="attached"
+                )
+                page.wait_for_selector("#move:enabled")
 
 
 def exercise(page: Page, index: int):
@@ -187,8 +225,9 @@ def exercise(page: Page, index: int):
         page.locator("#menu").click()
     page.locator(selector).click()
     page.locator(selector + '[aria-current="page"]').wait_for(state="attached")
-    if index == 1:
-        stores(page)
+    assert not page.locator('a[href$="NOTICES.txt"]').count()
+    if index <= 3:
+        tutorial(page, index)
         return
     page.locator("#run:enabled").wait_for()
     page.locator("#pane table").first.wait_for()
@@ -200,9 +239,6 @@ def exercise(page: Page, index: int):
     )
     assert page.locator(".reading a").count() >= 2
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
-    if index <= 3:
-        explore(page, index)
-        verify_case(page, index)
     page.locator("#lesson > .help summary").click()
     assert page.locator("#lesson > .help p").is_visible()
     page.locator("#run").click()
@@ -265,6 +301,14 @@ with site() as url, sync_playwright() as pw:
     page.set_viewport_size({"width": 375, "height": 812})
     for i in range(1, count + 1):
         exercise(page, i)
+    keyboard_navigation(page, url)
+    page.locator("#menu").click()
+    page.get_by_role("link", name="About this course").click()
+    assert page.url == url + "about.html"
+    assert page.get_by_role("heading", name="Software credits").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('a[href="assets/NOTICES.txt"]').click()
+    assert "DuckDB and DuckDB-Wasm" in page.locator("body").inner_text()
     page.goto(url + "publishing/filter.html")
     page.get_by_text("€1,000", exact=True).wait_for()
     for mask in range(8):

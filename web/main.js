@@ -1,11 +1,5 @@
-import { storeReport } from "./store-report.js";
-import {
-  escapeText as esc,
-  investigation,
-  checkpoint,
-  attachCheck,
-  attachVisual,
-} from "./explore.js";
+import { tutorial } from "./tutorial.js";
+import { escapeText as esc } from "./text.js";
 import {
   EditorView,
   keymap,
@@ -91,7 +85,7 @@ function outline() {
         );
       })
       .join("")}</nav>
-    <div class="links"><a href="guide.html#research">Research brief ↗</a><a href="guide.html">Field guide ↗</a>
+    <div class="links"><a href="about.html">About this course</a><a href="guide.html#research">Research brief ↗</a><a href="guide.html">Field guide ↗</a>
     <a href="${repo}/archive/refs/heads/main.zip">Download course ↓</a></div>`;
 }
 function menu(show) {
@@ -103,7 +97,13 @@ $("#outline").onclick = (e) => {
   if (e.target.closest("a")) menu(false);
 };
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") menu(false);
+  if (e.key === "Escape" && $("#outline").classList.contains("open")) {
+    menu(false);
+    $("#menu").focus();
+  }
+});
+$("#lesson").addEventListener("focusin", () => {
+  if ($("#outline").classList.contains("open")) menu(false);
 });
 function draw() {
   const l = current,
@@ -113,10 +113,7 @@ function draw() {
   $("#lesson").innerHTML = `
     <div class="meta"><span>LESSON ${l.id}</span><i>/</i>${esc(l.module)}</div>
     <h1>${esc(l.question)}</h1>
-    ${
-      l.explore
-        ? investigation(l)
-        : `<div class="intro"><p>${esc(l.concept)}</p>
+    <div class="intro"><p>${esc(l.concept)}</p>
       <figure aria-label="Relationship diagram">${l.path
         .map((v, i) =>
           i % 2
@@ -124,8 +121,7 @@ function draw() {
             : `<b>${esc(v)}</b>`,
         )
         .join("")}</figure>
-    </div>`
-    }
+    </div>
     <section class="work"><div class="prompt"><strong>Predict</strong><span>${esc(l.predict)}</span></div>
     <div class="bench">
      <section class="query"><div class="bar"><span class="sqltitle">SQL editor</span><button id="reset">Reset</button><button id="run" disabled>▶ &nbsp;Run SQL</button></div>
@@ -146,15 +142,13 @@ function draw() {
       <div class="actions"><button id="practice">Edit the query ↑</button><button id="solve">Load solution</button></div>
       <p class="note">Run your edit to check it. Matching the exercise result marks this lesson complete on this device.</p>
     </section>
-    ${l.explore ? checkpoint(l.explore) : ""}
     <section class="reading"><h2>Further reading</h2>
       ${l.read.map(([label, url]) => `<a target="_blank" rel="noopener" href="${esc(url)}">${esc(label)} ↗</a>`).join("")}
       ${l.lab ? `<a target="_blank" rel="noopener" href="${repo}/blob/main/${l.lab}">Companion lab · ${l.lab.split("/")[1]} ↗</a>` : ""}
     </section>
     <div class="pager">${prev ? `<a href="${href(prev)}">← Previous lesson</a>` : "<span></span>"}
     ${next ? `<a href="${href(next)}">Next · ${esc(next.title)} →</a>` : '<a href="guide.html#research">Explore the research →</a>'}</div>
-    <footer>Synthetic data · SQL runs in this tab · <a href="assets/NOTICES.txt">Software credits</a></footer>`;
-  if (l.explore) attachCheck(l.explore);
+    <footer>Synthetic data · SQL runs in this tab</footer>`;
   view = new EditorView({
     parent: $("#editor"),
     state: EditorState.create({ doc: drafts.get(l.id) ?? l.query, extensions }),
@@ -315,8 +309,6 @@ function failure(err) {
   $("#report").textContent = err.message || String(err);
   $("#state").textContent = "Run to restart";
   $("#state").className = "state";
-  if (!input.length && current.explore)
-    $("#explorer").textContent = "Run SQL to retry the demonstration.";
   if (!input.length)
     $("#pane").textContent =
       "Could not load tables. Check your connection and retry.";
@@ -330,10 +322,6 @@ async function prepare() {
         name,
         await engine.execute(current, "SELECT * FROM " + name + " LIMIT 8"),
       ]);
-    }
-    if (current.explore) {
-      const visual = await engine.execute(current, current.explore.sql);
-      attachVisual(current.explore.kind, visual);
     }
     return result;
   }, 15000);
@@ -404,14 +392,14 @@ function route() {
     outline();
     menu(false);
     window.scrollTo(0, 0);
-    if (l.tutorial === "store-report") {
+    if (l.tutorial) {
       const root = document.createElement("div");
       $("#lesson").replaceChildren(root);
-      await storeReport({
+      await tutorial({
         root,
         lesson: l,
+        prev: lessons[lessons.indexOf(l) - 1],
         next: lessons[lessons.indexOf(l) + 1],
-        repo,
         table,
         complete: () => markComplete(l),
         execute: async (scenario, query) => {

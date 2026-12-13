@@ -14,15 +14,24 @@ You manage the North region. Your weekly report includes a store that belongs to
 
 The report runs in DuckDB-Wasm in your browser. You can finish without writing SQL. Afterwards, open the graph explanation, try the workplace checklist or edit the query. The [standalone example](labs/stores.sql) reproduces the before and after totals in DuckDB.
 
+## Follow the same number through two more lessons
+
+| Lesson | What you do | Take it with you |
+|---|---|---|
+| [2 · Which reports need a check?](https://miguelelgallo.github.io/enterprise-graphs/#w02) | Follow the North total into a weekly email and Monday’s slides. Decide whether to check a new briefing. | [Report map](evidence/routes.png) · [Runnable SQL](labs/02_walk.sql) |
+| [3 · What does “Sales” mean?](https://miguelelgallo.github.io/enterprise-graphs/#w03) | Compare what each report counts. Decide how to answer a request for “Sales”. | [Comparison](evidence/terms.png) · [Runnable SQL](labs/definitions.sql) · [SKOS glossary](data/glossary.ttl) |
+
+All three lessons include an explanation, a workplace checklist and optional SQL. A correct answer to the practice question saves your progress. [About this course](https://miguelelgallo.github.io/enterprise-graphs/about.html) explains how the examples run.
+
 All examples use fictional data. Use a recent browser with JavaScript and WebAssembly enabled. The first visit downloads about 8 MB of compressed database code. No account or installation is required.
 
-Later lessons introduce an editable SQL workspace. Try **Run SQL**, follow the exercise and run your edit. **Load solution** inserts a worked example. **Reset** restores the starter SQL.
+Lesson 4 introduces an editable SQL workspace. Try **Run SQL**, follow the exercise and run your edit. **Load solution** inserts a worked example. **Reset** restores the starter SQL.
 
 ## Choose a question
 
 | Module | Interactive lessons |
 |---|---|
-| Graph foundations | [01 Which stores count?](https://miguelelgallo.github.io/enterprise-graphs/#w01) · [02 Traversal](https://miguelelgallo.github.io/enterprise-graphs/#w02) · [03 Vocabulary](https://miguelelgallo.github.io/enterprise-graphs/#w03) · [04 RDF identity](https://miguelelgallo.github.io/enterprise-graphs/#w04) |
+| Graph foundations | [01 Which stores count?](https://miguelelgallo.github.io/enterprise-graphs/#w01) · [02 Which reports need a check?](https://miguelelgallo.github.io/enterprise-graphs/#w02) · [03 What does “Sales” mean?](https://miguelelgallo.github.io/enterprise-graphs/#w03) · [04 RDF identity](https://miguelelgallo.github.io/enterprise-graphs/#w04) |
 | Modeling meaning | [05 Inference](https://miguelelgallo.github.io/enterprise-graphs/#w05) · [06 Validation](https://miguelelgallo.github.io/enterprise-graphs/#w06) · [07 SPARQL paths](https://miguelelgallo.github.io/enterprise-graphs/#w07) · [08 Property graphs](https://miguelelgallo.github.io/enterprise-graphs/#w08) |
 | Platform evidence | [09 Provenance](https://miguelelgallo.github.io/enterprise-graphs/#w09) · [10 Column lineage](https://miguelelgallo.github.io/enterprise-graphs/#w10) · [11 Catalog identity](https://miguelelgallo.github.io/enterprise-graphs/#w11) · [12 Time](https://miguelelgallo.github.io/enterprise-graphs/#w12) |
 | Enterprise decisions | [13 Supply chains](https://miguelelgallo.github.io/enterprise-graphs/#w13) · [14 Visibility](https://miguelelgallo.github.io/enterprise-graphs/#w14) · [15 Fan-out](https://miguelelgallo.github.io/enterprise-graphs/#w15) · [16 Change review](https://miguelelgallo.github.io/enterprise-graphs/#w16) |

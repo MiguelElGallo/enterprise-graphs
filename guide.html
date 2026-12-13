@@ -24,7 +24,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 @media(max-width:850px){main{display:block;padding:20px 5%}aside{position:static;font-size:15px}aside>a{display:inline-block;margin-right:12px}nav{grid-template-columns:repeat(8,1fr);margin:8px 0 16px}nav a{font-size:13px}h2{font-size:29px}h3{font-size:22px}td,th{padding:7px}article{overflow-wrap:anywhere}.scroll table{min-width:540px}}
 @media print{aside,.start{display:none}main{display:block}body{font-size:11pt}section{break-before:page}h2,h3{break-after:avoid}tr{break-inside:avoid}.scroll{overflow:visible}.scroll table{min-width:0}}
 </style>
-<main><aside><small>Jump to week</small><nav><a href="#w01" title="Which stores count?">01</a><a href="#w02" title="How many dashboards should we warn?">02</a><a href="#w03" title="Sales means two things. Which one goes on the board?">03</a><a href="#w04" title="Is customer 42 the same in billing and CRM?">04</a><a href="#w05" title="Can the graph answer a question we never stored?">05</a><a href="#w06" title="Can an unowned metric pass a release check?">06</a><a href="#w07" title="Which dashboards depend on eligibility, and who owns the metric?">07</a><a href="#w08" title="When do you need the paths themselves?">08</a><a href="#w09" title="A dbt parent appears in the manifest. Did this run use it?">09</a><a href="#w10" title="How do we keep the filter from disappearing?">10</a><a href="#w11" title="When two catalogs say orders, should we merge them?">11</a><a href="#w12" title="Who owned this metric on January 15?">12</a><a href="#w13" title="Which shipments contain material from Mill 7?">13</a><a href="#w14" title="Can a visible answer reveal a hidden connection?">14</a><a href="#w15" title="One million edges. How much work is three hops?">15</a><a href="#w16" title="What evidence belongs in a change review?">16</a></nav>
+<main><aside><small>Jump to week</small><nav><a href="#w01" title="Which stores count?">01</a><a href="#w02" title="Which reports need a check?">02</a><a href="#w03" title="What does “Sales” mean?">03</a><a href="#w04" title="Is customer 42 the same in billing and CRM?">04</a><a href="#w05" title="Can the graph answer a question we never stored?">05</a><a href="#w06" title="Can an unowned metric pass a release check?">06</a><a href="#w07" title="Which dashboards depend on eligibility, and who owns the metric?">07</a><a href="#w08" title="When do you need the paths themselves?">08</a><a href="#w09" title="A dbt parent appears in the manifest. Did this run use it?">09</a><a href="#w10" title="How do we keep the filter from disappearing?">10</a><a href="#w11" title="When two catalogs say orders, should we merge them?">11</a><a href="#w12" title="Who owned this metric on January 15?">12</a><a href="#w13" title="Which shipments contain material from Mill 7?">13</a><a href="#w14" title="Can a visible answer reveal a hidden connection?">14</a><a href="#w15" title="One million edges. How much work is three hops?">15</a><a href="#w16" title="What evidence belongs in a change review?">16</a></nav>
 <a href="#plan">Weekly plan</a><a href="#research">Research brief</a><a href="#kit">Publishing kit</a>
 <a href="publishing/tracker.csv">Tracker ↓</a><a href="evidence/run.txt">Test results</a>
 <a href="https://github.com/MiguelElGallo/enterprise-graphs">GitHub ↗</a><a href="https://github.com/MiguelElGallo/enterprise-graphs/archive/refs/heads/main.zip">Download ZIP ↓</a></aside>
@@ -91,13 +91,13 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 </tr>
 <tr>
 <td><a href="#w02">02</a></td>
-<td>Graph traversal</td>
-<td>A recursive query that stops on cycles</td>
+<td>Directed paths</td>
+<td>A map showing where a corrected number might still appear</td>
 </tr>
 <tr>
 <td><a href="#w03">03</a></td>
 <td>Business vocabulary</td>
-<td>A SKOS glossary that flags an ambiguous label</td>
+<td>A glossary and an example that calculates two meanings of “Sales”</td>
 </tr>
 <tr>
 <td><a href="#w04">04</a></td>
@@ -174,18 +174,20 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <p><strong>Try it at work.</strong> Pick a report. Draw one arrow from the records that supply the amounts and another from the list that decides what counts. Which list would you check first if a store went missing?</p>
 <p><strong>Reproduce the result</strong> with <a href="labs/stores.sql">the SQL file</a> or <code>uv run --locked run.py 1</code>. Read about <a href="https://duckdb.org/docs/stable/sql/query_syntax/from">joining the two tables in DuckDB</a> and <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">recording a filter in OpenLineage</a>.</p>
 <p><strong>Post</strong> the before and after totals. Ask readers which records they would check if North looked wrong again.</p>
-<h3 id="w02"><span>02</span> How many dashboards should we warn?</h3>
-<p><strong>Learn</strong> directed edges, reachability, hop count and cycles. An arrow goes from the influencing input to the affected output. Ownership has a different meaning.</p>
-<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Run in the browser</a></strong> · Companion lab <code>uv run --locked run.py 2</code> with <a href="labs/02_walk.sql">recursive SQL</a> and the <a href="data/edges.csv">edge list</a>. The query deliberately adds one reverse edge to test a cycle.</p>
-<p><strong>Check</strong> that board and forecast are two hops away, each with two simple paths. Remove the added reverse edge. Forecast loses one route. Finance stays out of the result.</p>
-<p><strong>Post</strong> a sketch of the two ways to reach board. Explain why counting routes can double-count readers. Ask what belongs in a change notification.</p>
-<p><strong>Read</strong> the graph traversal examples in <a href="https://duckdb.org/docs/lts/sql/query_syntax/with">DuckDB WITH</a>.</p>
-<h3 id="w03"><span>03</span> Sales means two things. Which one goes on the board?</h3>
-<p><strong>Learn</strong> to start ontology design with questions the model must answer, known as competency questions. Use SKOS to organize business terms, synonyms and broader concepts.</p>
-<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w03">Run in the browser</a></strong> · Companion lab <code>uv run --locked run.py 3</code> with the <a href="data/glossary.ttl">glossary</a> and <a href="labs/03_terms.py">label lookup</a>. Decide which accounts count before selecting a metric.</p>
-<p><strong>Check</strong> that Sales resolves to two concepts. Give just one concept the alternative label Board sales and query that label. Predict which original assertion will fail.</p>
-<p><strong>Post</strong> both definitions, each with its inclusion rule and number. Invite readers to supply the question that resolves the ambiguity. Keep the glossary distinct from the SQL formula.</p>
-<p><strong>Read</strong> <a href="https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html">Ontology Development 101, step 1</a> and <a href="https://www.w3.org/TR/skos-reference/">SKOS, sections 5 and 8</a>.</p>
+<h3 id="w02"><span>02</span> Which reports need a check?</h3>
+<p>You corrected Station’s region. The North report for the same week now shows €600 instead of €1,000. Someone may have copied the earlier total.</p>
+<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Trace the North total</a></strong>. Read each arrow from left to right. Where does Monday’s presentation get its number?</p>
+<p><strong>Check your reasoning.</strong> The North total goes into the weekly email. The slides use that email. Check both. The company summary uses all stores, so this correction leaves its total unchanged. A directed path shows where to look. Open the reports to see which figures they actually contain.</p>
+<p><strong>Try it at work.</strong> Find one number copied into slides from an email or spreadsheet. Record every step between the source and the presentation.</p>
+<p><strong>Reproduce the result</strong> with <a href="labs/02_walk.sql">the recursive SQL</a> or <code>uv run --locked run.py 2</code>. Change the starting point to All stores. Read about <a href="https://duckdb.org/docs/stable/sql/query_syntax/with">following paths in DuckDB</a>.</p>
+<p><strong>Post</strong> the chain of arrows. Ask readers which copies a data catalog might miss.</p>
+<h3 id="w03"><span>03</span> What does “Sales” mean?</h3>
+<p>The weekly email shows €600. The company summary shows €1,250. Both use the label “Sales” for the same week.</p>
+<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w03">Compare the definitions</a></strong>. Reveal the stores behind each figure. What question would you ask before sending someone a sales number?</p>
+<p><strong>Check your reasoning.</strong> North sales include only Harbor. Company sales include all three stores. Station and Market account for the €650 difference. In Lesson 1 the €400 change compared the same report before and after the correction.</p>
+<p><strong>Try it at work.</strong> Choose a label that appears on two dashboards. Write a definition for each figure, including the time period, unit and rule for what counts. Ask the report owners to confirm both.</p>
+<p><strong>Reproduce the result</strong> with <a href="labs/definitions.sql">the lookup query</a>. Run <code>uv run --locked run.py 3</code> to check the <a href="data/glossary.ttl">glossary</a> against the query using <a href="labs/03_terms.py">Python</a>. Read about <a href="https://www.w3.org/TR/skos-primer/#seclabel">preferred and alternative names in SKOS</a>.</p>
+<p><strong>Post</strong> the two definitions beside their totals. Ask readers which words they would add to make each title clear.</p>
 <h3 id="w04"><span>04</span> Is customer 42 the same in billing and CRM?</h3>
 <p><strong>Learn</strong> RDF triples, identifiers, literals and Turtle syntax. Two source records can describe one real company. A matching name is insufficient evidence.</p>
 <p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w04">Run in the browser</a></strong> · Companion lab <code>uv run --locked run.py 4</code> with the <a href="labs/04_identity.py">identifier builder</a>. Read the <a href="data/model.ttl">model</a> aloud as sentences. Serialize and load it again.</p>
@@ -298,10 +300,22 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <td>01</td>
 </tr>
 <tr>
+<td>Where might the old North total still appear?</td>
+<td>Weekly email and Monday slides</td>
+<td>Assume the slides are safe because they only copy the email</td>
+<td>02</td>
+</tr>
+<tr>
+<td>What does “Sales” mean this week?</td>
+<td>North sales or company sales, depending on the report</td>
+<td>Treat the shared name as a single definition</td>
+<td>03</td>
+</tr>
+<tr>
 <td>Which assets use the filtered measure?</td>
 <td>Board and forecast</td>
 <td>Add ops because Finance also owns its metric</td>
-<td>02, 07</td>
+<td>07</td>
 </tr>
 <tr>
 <td>Are the two records numbered 42 identical?</td>
@@ -335,7 +349,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 </tr>
 </tbody>
 </table></div>
-<p>The distinction is measurable. In the dashboard example in week 2, traverse only value contributions and you miss both relevant dashboards. Include the filter link and both are found. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.</p>
+<p>The distinction is measurable. In week 2, following one arrow from the North total finds the weekly email. Following the next arrow also finds Monday’s slides. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.</p>
 <h3>2 · Treat metadata as evidence with limits</h3>
 <p><a href="https://engineering.fb.com/2025/01/22/security/how-meta-discovers-data-flows-via-lineage-at-scale/">Meta’s engineering account</a> explains how several collection methods contribute signals. Static analysis can include code that never runs. Runtime collection depends on what executed and what was instrumented. That motivates the comparison of declared and observed edges in week 9.</p>
 <p>The most useful discrepancy for a first post is a difference in semantics across tools. <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage">Snowflake’s lineage documentation</a> specifically describes the omission of a table used only for filtering or joining when its data does not move to the target. <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">OpenLineage</a> can represent an indirect FILTER influence. One describes capture behavior. The other describes what a format can express. The DuckDB query demonstrates the business consequence independently. It cannot establish what a particular integration recorded.</p>
@@ -520,6 +534,21 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <li>Use the <a href="publishing/week-01.png">before and after image</a>. Suggested alt text — Moving Station to South reduces the North total from €1,000 to €600. All stores still total €1,250.</li>
 <li>For a technical source, see <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">how OpenLineage represents filters</a>. The example assumes exactly one region per store for the week.</li>
 </ul>
+<h2>Example post for week 2</h2>
+<p><strong>The report is fixed. What about Monday’s slides?</strong></p>
+<p>This week’s North total changed from €1,000 to €600 when we corrected a store’s region. The weekly email uses the North total. Someone copies the email into Monday’s slides.</p>
+<p>North total → Weekly email → Monday slides</p>
+<p>That’s a directed path. Follow one arrow and you find the email. Stop there and you miss the slides.</p>
+<p>Both are worth checking. The arrows alone can’t tell you if anyone has refreshed the figures.</p>
+<p><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Trace the number in your browser</a> or <a href="labs/02_walk.sql">run the SQL</a>. The example uses fictional reports.</p>
+<p>Where does someone on your team still copy numbers by hand?</p>
+<h2>Example post for week 3</h2>
+<p><strong>Two reports say “Sales”. One shows €600. The other shows €1,250.</strong></p>
+<p>They cover the same week and both are right.</p>
+<p>The weekly email counts stores in North. That’s Harbor, with €600. The company summary adds Station’s €400 and Market’s €250.</p>
+<p>“Sales” is a label. A definition tells you what counts. I’d give these two figures separate names in a glossary and keep “Sales” as a way to find both.</p>
+<p><a href="https://miguelelgallo.github.io/enterprise-graphs/#w03">Compare the two reports</a> or <a href="labs/definitions.sql">run the SQL</a>. The stores are fictional.</p>
+<p>If someone asked for sales today, which detail would you need before you could answer?</p>
 <h2>Reusable short-post structure</h2>
 <ol>
 <li>Open with one observable discrepancy and the person who needs to resolve it.</li>
@@ -541,7 +570,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <tbody>
 <tr>
 <td>04</td>
-<td>Why the board and operations disagree about sales</td>
+<td>Why two reports can disagree about sales</td>
 <td>Before/after sums, dependency routes, glossary and record IDs</td>
 </tr>
 <tr>

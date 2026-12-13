@@ -2,12 +2,12 @@
 
 A lesson is a JavaScript file that exports a data object. The framework owns the database, editor, navigation, progress, result tables and checks. To add the next lesson, copy [08-evidence.js](lessons/08-evidence.js) to `lessons/17-your-topic.js`. Choose the next unused two-digit number. Do not renumber published lessons because their URLs and progress keys use this number.
 
-## Design the first lesson around one decision
+## Design each tutorial around one decision
 
-[Lesson 1](lessons/01-filters.js) uses the [store report](web/store-report.js) and the shared DuckDB engine. Follow the [Diátaxis](https://diataxis.fr/) distinction between a guided experience and material readers consult afterwards.
+[Lesson 1](lessons/01-filters.js), [Lesson 2](lessons/02-traversal.js) and [Lesson 3](lessons/03-vocabulary.js) use the [tutorial renderer](web/tutorial.js) and the shared DuckDB engine. Follow the [Diátaxis](https://diataxis.fr/) distinction between a guided experience and material readers consult afterwards.
 
-- **Tutorial.** Give the reader a role, a specific mistake and one action. Show the real results side by side. Name the concept only after the learner sees what changed. Ask about a different store. Explain each choice and award progress for the correct answer.
-- **Explanation.** Draw the two inputs and show how omitting one could mislead an investigation.
+- **Tutorial.** Give the reader a role, a specific mistake and one action. Show the real results side by side. Name the concept only after the learner sees what changed. Ask the learner to apply the idea in a new situation. Explain each choice and award progress for the correct answer.
+- **Explanation.** Explain why the action worked. Connect the new term to a specific store, report or rule in the example.
 - **How-to.** Give a procedure someone can apply to their own report.
 - **Reference.** Provide the tables, the exact correction, editable SQL and further reading. Keep this optional.
 
@@ -27,11 +27,11 @@ Before publishing, ask a new reader to explain why North changed, what stayed th
 
 The checker compares all result values, including duplicate rows, in column order and ignores row order and column labels. Values use their displayed string form, with null kept distinct. Different correct SQL can pass. A worked solution can earn a completion mark. This is a practice tool, so never put assessment secrets in the bundle.
 
-## Optional guided cases
+## Edit a tutorial
 
-Lessons 2–3 use an `explore` block in place of the five-part `path`. [Directed paths](lessons/02-traversal.js) shows the required fields. The framework executes `explore.sql` once against the lesson setup. The controls select from the returned rows. The editable query stays independent, so exploring never overwrites student edits. The short check offers feedback without changing the SQL completion mark.
+Start with [the report trace](lessons/02-traversal.js). The tutorial field selects a visual in [tutorial.js](web/tutorial.js). The shared page handles the first action, undo, feedback, completion, further reading, SQL editing and recovery. Each visual supplies its own query and renders the returned rows. The tutorial starts with a real result. A correct answer unlocks the link to the next lesson.
 
-The two renderers in [explore.js](web/explore.js) expect the specific route and vocabulary columns used by those cases. Keep each result under 100 rows. Use a simple path for a different dataset or add a renderer and its browser coverage for a new visual. The common [order facts and metric query](lessons/order-case.js) provide the same rule revisions to the extra calculator and lesson 3. Files without a numeric prefix do not create navigation entries.
+Lessons 2 and 3 share SQL between the browser and the download. In the lab file, put the table setup before the line `-- Try it` and the editable query after it. The build reads both sections. Lesson 1 supplies its setup and correction separately so learners can see the list before and after the change. To introduce a new visual, add a renderer, validate its required fields in [build.mjs](web/build.mjs) and test its action, answers and edited SQL in [the browser suite](tests/browser.py).
 
 ## Build and preview
 

@@ -34,7 +34,7 @@ for week in weeks:
                 ("02-01", "02-01", "Finance"),
             ],
             1: [("Before", 1250, 1000), ("After", 1250, 600)],
-            2: [("eligibleTotal", 1, 1), ("board", 2, 2), ("forecast", 2, 2)],
+            2: [("North total", "Weekly email"), ("Weekly email", "Monday slides")],
         }
         assert rows == expected[week]
     else:
