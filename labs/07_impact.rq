@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/demo/>
+SELECT DISTINCT ?dashboard ?team WHERE {
+  ex:eligibility (ex:filters|ex:providesValue) ?metric .
+  ?metric a ex:Metric ; ex:feeds+ ?dashboard ; ex:ownedBy ?team .
+  ?dashboard a ex:Dashboard .
+} ORDER BY ?dashboard ?team

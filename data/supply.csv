@@ -1,0 +1,11 @@
+src,kind,dst
+Mill7,supplies,BatchA
+Mill4,supplies,BatchB
+BatchA,componentOf,Kit1
+BatchA,componentOf,Kit2
+BatchB,componentOf,Kit3
+Kit1,shippedIn,Parcel1
+Kit2,shippedIn,Parcel1
+Kit3,shippedIn,Parcel2
+Kit1,storedIn,Depot
+Kit3,storedIn,Depot

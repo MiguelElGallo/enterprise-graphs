@@ -1,0 +1,3 @@
+source_table_full_name,target_table_full_name,source_path
+lab.raw.orders,lab.mart.totals,
+,lab.mart.totals,s3://example/orders/

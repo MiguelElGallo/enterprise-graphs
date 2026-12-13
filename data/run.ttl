@@ -1,0 +1,6 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex: <https://example.org/demo/> .
+ex:run42 a prov:Activity ; prov:used ex:ordersSnapshot, ex:eligibilitySnapshot .
+ex:ordersSnapshot a prov:Entity ; ex:dbtID "source.lab.crm.orders" .
+ex:eligibilitySnapshot a prov:Entity ; ex:dbtID "source.lab.crm.eligibility" .
+ex:totalSnapshot a prov:Entity ; prov:wasGeneratedBy ex:run42 ; ex:dbtID "model.lab.eligible_total" .

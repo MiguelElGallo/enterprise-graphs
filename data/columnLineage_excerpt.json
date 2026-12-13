@@ -1,0 +1,4 @@
+{"fields":{"eligibleTotal":{"inputFields":[
+ {"namespace":"demo","name":"orders","field":"orderAmount","transformations":[{"type":"DIRECT","subtype":"AGGREGATION"}]},
+ {"namespace":"demo","name":"accounts","field":"eligibility","transformations":[{"type":"INDIRECT","subtype":"FILTER"}]}
+]}}}

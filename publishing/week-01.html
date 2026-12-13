@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>What changed?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#113841;background:#f7f6f1;font:24px/1.35 system-ui}
+main{width:1200px;height:675px;padding:52px 72px;border-top:12px solid #08786d}
+header{display:flex;justify-content:space-between;font:bold 20px/1.4 monospace;color:#12695d;letter-spacing:2px;text-transform:uppercase}
+h1{font:normal 59px/1.2 Georgia;margin:28px 0 10px;letter-spacing:-1.6px}
+p{margin:0 0 34px}
+section{display:grid;grid-template-columns:275px 1fr;align-items:center;margin-bottom:23px}
+span{display:block;color:#426265;font-size:21px}
+.bar{background:#dce7e4;border-radius:6px;overflow:hidden;height:76px}
+.fill{color:#fff;font-size:30px;font-weight:600;line-height:76px;padding:0 24px;background:#08786d;text-align:right}
+footer{margin-top:42px;border-top:2px solid #b1c7c3;padding-top:24px;display:flex;gap:40px;align-items:center}strong{font:normal 58px Georgia;color:#88421e}
+</style><main><header>Enterprise graphs &nbsp; / &nbsp; 01 <div>Synthetic orders · EUR</div></header>
+<h1>Eligible order value fell. No order changed.</h1>
+<p>Accounts A, B and C placed orders of €600, €400 and €250. Total order value stayed at €1,250.</p>
+<section><div><b>Before</b><span>A and B qualify</span></div><div class="bar"><div class="fill" style="width:80%">€1,000</div></div></section>
+<section><div><b>After</b><span>Only A qualifies</span></div><div class="bar"><div class="fill" style="width:48%">€600</div></div></section>
+<footer><strong>−€400</strong><div>Removing B from the eligibility list changed the sum.<br>To explain the result, trace the filter as well as the amount.</div></footer></main></html>

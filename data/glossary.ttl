@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/demo/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+ex:orderValue a skos:Concept ; skos:prefLabel "Order value"@en .
+ex:eligibleConcept a skos:Concept ; skos:prefLabel "Eligible order value"@en ;
+    skos:altLabel "Sales"@en ; skos:broader ex:orderValue ;
+    skos:definition "Sum of EUR order amounts for accounts in the chosen eligibility revision."@en .
+ex:grossConcept a skos:Concept ; skos:prefLabel "Gross order value"@en ;
+    skos:altLabel "Sales"@en ; skos:broader ex:orderValue ;
+    skos:definition "Sum of all EUR order amounts, before eligibility filters."@en .

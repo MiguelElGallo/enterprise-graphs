@@ -1,0 +1,25 @@
+@prefix ex: <https://example.org/demo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+ex:Asset a owl:Class .
+ex:Field a owl:Class ; rdfs:subClassOf ex:Asset .
+ex:Metric a owl:Class ; rdfs:subClassOf ex:Asset .
+ex:Dashboard a owl:Class ; rdfs:subClassOf ex:Asset .
+ex:Team a owl:Class .
+ex:influences a owl:ObjectProperty ; rdfs:domain ex:Asset ; rdfs:range ex:Asset ;
+    owl:inverseOf ex:dependsOn .
+ex:dependsOn a owl:ObjectProperty .
+ex:filters a owl:ObjectProperty ; rdfs:subPropertyOf ex:influences .
+ex:providesValue a owl:ObjectProperty ; rdfs:subPropertyOf ex:influences .
+ex:feeds a owl:ObjectProperty ; rdfs:subPropertyOf ex:influences .
+ex:ownedBy a owl:ObjectProperty ; rdfs:domain ex:Asset ; rdfs:range ex:Team .
+ex:measures a owl:ObjectProperty .
+
+ex:orderAmount a ex:Field .
+ex:eligibility a ex:Field .
+ex:eligibleTotal a ex:Metric ; ex:measures ex:eligibleConcept .
+ex:grossTotal a ex:Metric ; ex:measures ex:grossConcept .
+ex:board a ex:Dashboard .
+ex:forecast a ex:Dashboard .
+ex:ops a ex:Dashboard .
+ex:finance a ex:Team .

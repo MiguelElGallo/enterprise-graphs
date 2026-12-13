@@ -1,0 +1,110 @@
+
+01_filter
+['revision', 'all_orders_eur', 'eligible_orders_eur']
+('v1', 1250, 1000)
+('v2', 1250, 600)
+PASS
+
+02_walk
+['node', 'hops', 'simple_paths']
+('eligibleTotal', 1, 1)
+('board', 2, 2)
+('forecast', 2, 2)
+PASS
+
+03_terms
+Eligible order value — Sum of EUR order amounts for accounts in the chosen eligibility revision.
+Gross order value — Sum of all EUR order amounts, before eligibility filters.
+Ambiguous label. Ask which accounts qualify.
+PASS
+
+04_identity
+https://example.org/demo/crm/42 North Ltd
+https://example.org/demo/billing/42 North
+PASS
+
+05_infer
+ex:eligibleTotal rdf:type ex:Asset
+ex:eligibility ex:influences ex:eligibleTotal
+ex:eligibleTotal ex:dependsOn ex:eligibility
+PASS
+
+06_validate
+[] ['MinCountConstraintComponent']
+['ex:finance', 'ex:ops'] ['ClassConstraintComponent', 'MaxCountConstraintComponent']
+['ex:ops'] ['ClassConstraintComponent']
+['ex:finance'] valid
+PASS
+
+07_query
+Dashboard and metric owner [('board', 'finance'), ('forecast', 'finance')]
+Without the filter edge the query finds no matches. Coverage is unknown.
+PASS
+
+08_paths
+Evidence records 2
+eligibility → eligibleTotal → board
+eligibility → eligibleTotal → forecast
+PASS
+
+09_evidence
+Both ['source.lab.crm.eligibility', 'source.lab.crm.orders']
+Declared only ['model.lab.audit_check']
+PASS
+
+10_indirect
+demo orders orderAmount providesValue eligibleTotal
+demo accounts eligibility filters eligibleTotal
+PASS
+
+11_sources
+(('snow', 'account1', 'LAB', 'RAW', 'ORDERS'), ('snow', 'account1', 'LAB', 'MART', 'TOTALS'))
+(('uc', 'metastore1', 'lab', 'raw', 'orders'), ('uc', 'metastore1', 'lab', 'mart', 'totals'))
+Review separately ['masked', 'unmapped path or missing table']
+PASS
+
+12_time
+['valid_day', 'known_day', 'team']
+('01-15', '01-20', 'Finance')
+('01-15', '02-01', 'Sales')
+('02-01', '02-01', 'Finance')
+PASS
+
+13_supply
+Parcel, distinct kits [('Parcel1', 2)]
+PASS
+
+14_scope
+Visible routes reach ['board', 'eligibleTotal', 'forecast']
+Extra endpoints if filtered too late 1
+PASS
+
+15_scale
+DuckDB 1.5.6 edges 1000000 threads 1
+chain reached 3 ms [0.419, 0.384, 0.372, 0.369, 0.369] median 0.372
+binary reached 14 ms [0.452, 0.431, 0.418, 0.417, 0.41] median 0.418
+star reached 1000000 ms [17.238, 17.127, 17.072, 17.035, 17.131] median 17.127
+PASS
+
+16_decision
+{
+  "status": "request review",
+  "delta_eur": -400,
+  "scope": "synthetic v1 to v2",
+  "metric": "eligibleTotal",
+  "metric_owners": [
+    "finance"
+  ],
+  "dashboards": [
+    "board",
+    "forecast"
+  ],
+  "evidence": [
+    "labs/01_filter.sql",
+    "data/edges.csv",
+    "labs/07_impact.rq"
+  ]
+}
+hold for missing impact evidence
+hold for missing or invalid ownership
+PASS

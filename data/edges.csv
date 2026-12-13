@@ -1,0 +1,10 @@
+src,kind,dst
+orderAmount,providesValue,eligibleTotal
+eligibility,filters,eligibleTotal
+eligibleTotal,feeds,board
+eligibleTotal,feeds,forecast
+forecast,feeds,board
+orderAmount,providesValue,grossTotal
+grossTotal,feeds,ops
+eligibleTotal,ownedBy,finance
+grossTotal,ownedBy,finance
