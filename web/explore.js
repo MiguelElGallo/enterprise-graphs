@@ -47,36 +47,6 @@ function selector(label, key, options, selected) {
   return `<div class="selector" role="group" aria-label="${esc(label)}">${options.map(([id, text]) => `<button data-key="${key}" data-option="${esc(id)}" aria-pressed="${selected === id}">${esc(text)}</button>`).join("")}</div>`;
 }
 
-const orders = {
-  defaults: { revision: "v1" },
-  controls: (state) =>
-    selector(
-      "Eligibility scenario",
-      "revision",
-      [
-        ["v1", "v1 · A + B"],
-        ["v2", "v2 · A only"],
-        ["duplicate", "Duplicate B"],
-        ["empty", "Empty list"],
-      ],
-      state.revision,
-    ),
-  render(rows, { revision }) {
-    const detail = rows.filter((r) => r.revision === revision);
-    const { gross, eligible, joined } = detail[0];
-    const meaning = {
-      v1: "A and B qualify. C is still an order, so its €250 is part of the gross total.",
-      v2: "B is still in orders. Its €400 contribution disappears when its membership ends. C stays excluded.",
-      duplicate: `B appears twice in the list. An ordinary join would count it twice and produce ${money(joined)}. EXISTS counts the order once.`,
-      empty:
-        "No order qualifies. An empty sum returns NULL in SQL. The reporting rule uses COALESCE to display zero.",
-    };
-    return `<div class="money-view"><div>
-      ${detail.map((row) => `<div class="order-row"><b>${esc(row.account)}</b><div class="track"><div class="${+row.matches ? "include" : "exclude"}" style="width:${(100 * Number(row.eur)) / Math.max(...detail.map((r) => +r.eur))}%">${money(row.eur)}</div></div><span>${+row.matches > 1 ? "2 matches" : +row.matches ? "Counts" : "Excluded"}</span></div>`).join("")}
-      </div><div class="metric-card"><span>Eligible order value</span><strong>${money(eligible)}</strong><span>All orders &nbsp; ${money(gross)}</span></div></div><p class="finding">${meaning[revision]}</p>`;
-  },
-};
-
 function map(paths) {
   const active = new Set(["rule"]),
     links = new Set();
@@ -174,7 +144,7 @@ const terms = {
 };
 
 export function attachVisual(kind, { cols, data }) {
-  const viz = { orders, routes, terms }[kind];
+  const viz = { routes, terms }[kind];
   const rows = data.map((row) =>
     Object.fromEntries(cols.map((c, i) => [c, row[i]])),
   );

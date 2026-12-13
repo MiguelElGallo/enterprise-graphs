@@ -13,11 +13,15 @@ if not __debug__:
     parser.error("Use normal Python mode so assertions run.")
 weeks = range(1, 17) if args.week == "all" else [int(args.week)]
 for week in weeks:
-    [lab] = [
-        path
-        for path in Path("labs").glob(f"{week:02d}_*")
-        if path.suffix in (".py", ".sql")
-    ]
+    [lab] = (
+        [Path("labs/stores.sql")]
+        if week == 1
+        else [
+            path
+            for path in Path("labs").glob(f"{week:02d}_*")
+            if path.suffix in (".py", ".sql")
+        ]
+    )
     print(f"\n{lab.stem}")
     if lab.suffix == ".sql":
         with duckdb.connect() as db:
@@ -29,7 +33,7 @@ for week in weeks:
                 ("01-15", "02-01", "Sales"),
                 ("02-01", "02-01", "Finance"),
             ],
-            1: [("v1", 1250, 1000), ("v2", 1250, 600)],
+            1: [("Before", 1250, 1000), ("After", 1250, 600)],
             2: [("eligibleTotal", 1, 1), ("board", 2, 2), ("forecast", 2, 2)],
         }
         assert rows == expected[week]

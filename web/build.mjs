@@ -21,6 +21,44 @@ for (const name of files) {
   const lesson = (await import("../lessons/" + name)).default;
   const id = name.slice(0, 2);
   assert(+id === course.length + 1, "Expected sequential lessons at " + name);
+  for (const [label, url] of lesson.read)
+    assert(label && new URL(url).protocol === "https:");
+  if (lesson.lab)
+    assert(lesson.lab.match(/^labs\/[\w.]+$/) && read(lesson.lab).length);
+  if (lesson.tutorial) {
+    assert(lesson.tutorial === "store-report" && id === "01", name);
+    for (const key of [
+      "module",
+      "title",
+      "question",
+      "intro",
+      "problem",
+      "action",
+      "setup",
+      "correction",
+      "query",
+      "lab",
+    ])
+      assert(
+        typeof lesson[key] === "string" && lesson[key].trim(),
+        name + " needs " + key,
+      );
+    const { check, steps, read } = lesson;
+    assert(
+      steps.length && steps.every(Boolean) && read.length >= 2,
+      name + " guide",
+    );
+    assert(
+      check.situation &&
+        check.question &&
+        check.options.length >= 2 &&
+        check.options[check.correct] &&
+        check.options.every(([label, reason]) => label && reason),
+      name + " understanding check",
+    );
+    course.push({ ...lesson, id, name });
+    continue;
+  }
   for (const key of [
     "module",
     "title",
@@ -50,7 +88,7 @@ for (const name of files) {
   if (lesson.explore) {
     const x = lesson.explore;
     assert(
-      ["orders", "routes", "terms"].includes(x.kind) &&
+      ["routes", "terms"].includes(x.kind) &&
         x.title &&
         x.instruction &&
         x.sql &&
@@ -69,10 +107,6 @@ for (const name of files) {
       name + " understanding check",
     );
   }
-  for (const [label, url] of lesson.read)
-    assert(label && new URL(url).protocol === "https:");
-  if (lesson.lab)
-    assert(lesson.lab.match(/^labs\/[\w.]+$/) && read(lesson.lab).length);
   for (const rows of [lesson.expected, lesson.answer]) {
     assert(
       rows.length &&

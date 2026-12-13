@@ -2,34 +2,27 @@
 
 **[Start lesson 1 in your browser →](https://miguelelgallo.github.io/enterprise-graphs/#w01)**
 
-## Start with the €400 investigation
+## Which stores count?
 
-Finance reports a €400 drop. Operations says no order changed. Use three connected lessons to find the cause, trace who is affected and write a precise answer for the board. Try the controls first. Each lesson also works on its own.
+You manage the North region. Your weekly report includes a store that belongs to South. Can you fix the report without changing a single sale?
 
-| Lesson | What to try | What you should be able to explain |
-|---|---|---|
-| [01 · Filter dependencies](https://miguelelgallo.github.io/enterprise-graphs/#w01) | Switch the eligibility revision. Duplicate B, then empty the list. | How a table that supplies no euros can change a sum |
-| [02 · Directed paths](https://miguelelgallo.github.io/enterprise-graphs/#w02) | [Follow the arrows](evidence/routes.png) from one to four hops. | Why four routes reach two reports, and why the cycle stops |
-| [03 · Business vocabulary](https://miguelelgallo.github.io/enterprise-graphs/#w03) | [Compare two meanings of Sales](evidence/terms.png) under both versions. | How to identify a measure by definition and rule version |
+1. Look at the sales for Harbor, Station and Market. Compare the North total with the total for all stores.
+2. Select **Move Station to South**. Which total changed? You can undo the move and try again.
+3. Decide what to check if Harbor is missing next week. Your answer gets immediate feedback. A correct answer marks Lesson 1 complete in this browser.
 
-**Your handoff** — Write one sentence naming the metric, rule version, amount, reason for the change and reports to review. Check it against the explanation at the end of lesson 3.
+[![Lesson 1 showing three stores, the two totals and the button to correct Station’s region](evidence/classroom.png)](https://miguelelgallo.github.io/enterprise-graphs/#w01)
 
-[![Lesson 1 showing the v2 filter, excluded orders and the eligible total](evidence/classroom.png)](https://miguelelgallo.github.io/enterprise-graphs/#w01)
+The report runs in DuckDB-Wasm in your browser. You can finish without writing SQL. Afterwards, open the graph explanation, try the workplace checklist or edit the query. The [standalone example](labs/stores.sql) reproduces the before and after totals in DuckDB.
 
-## Take your first lesson
+All examples use fictional data. Use a recent browser with JavaScript and WebAssembly enabled. The first visit downloads about 8 MB of compressed database code. No account or installation is required.
 
-1. Explore the visual in lessons 1–3. Open the concept notes, inspect the input tables and predict the SQL result.
-2. Select **Run SQL**. DuckDB-Wasm runs a real query in your browser. Compare the output to the explanation. Open **How to read this query** for a walkthrough.
-3. Try the exercise. Edit the SQL and run it again. **Load solution** inserts a worked example. **Reset** restores the starter SQL.
-4. Try the short understanding check in the first three lessons. Each choice gives feedback. Follow a reading link or move to the next lesson. Completion marks stay in this browser. Edits last while the tab stays open.
-
-There is no sign-in or local installation. A recent browser with WebAssembly and JavaScript is required. The initial download includes about 8 MB of compressed database code. The examples use synthetic data. Basic familiarity with tables and SQL helps.
+Later lessons introduce an editable SQL workspace. Try **Run SQL**, follow the exercise and run your edit. **Load solution** inserts a worked example. **Reset** restores the starter SQL.
 
 ## Choose a question
 
 | Module | Interactive lessons |
 |---|---|
-| Graph foundations | [01 Filters](https://miguelelgallo.github.io/enterprise-graphs/#w01) · [02 Traversal](https://miguelelgallo.github.io/enterprise-graphs/#w02) · [03 Vocabulary](https://miguelelgallo.github.io/enterprise-graphs/#w03) · [04 RDF identity](https://miguelelgallo.github.io/enterprise-graphs/#w04) |
+| Graph foundations | [01 Which stores count?](https://miguelelgallo.github.io/enterprise-graphs/#w01) · [02 Traversal](https://miguelelgallo.github.io/enterprise-graphs/#w02) · [03 Vocabulary](https://miguelelgallo.github.io/enterprise-graphs/#w03) · [04 RDF identity](https://miguelelgallo.github.io/enterprise-graphs/#w04) |
 | Modeling meaning | [05 Inference](https://miguelelgallo.github.io/enterprise-graphs/#w05) · [06 Validation](https://miguelelgallo.github.io/enterprise-graphs/#w06) · [07 SPARQL paths](https://miguelelgallo.github.io/enterprise-graphs/#w07) · [08 Property graphs](https://miguelelgallo.github.io/enterprise-graphs/#w08) |
 | Platform evidence | [09 Provenance](https://miguelelgallo.github.io/enterprise-graphs/#w09) · [10 Column lineage](https://miguelelgallo.github.io/enterprise-graphs/#w10) · [11 Catalog identity](https://miguelelgallo.github.io/enterprise-graphs/#w11) · [12 Time](https://miguelelgallo.github.io/enterprise-graphs/#w12) |
 | Enterprise decisions | [13 Supply chains](https://miguelelgallo.github.io/enterprise-graphs/#w13) · [14 Visibility](https://miguelelgallo.github.io/enterprise-graphs/#w14) · [15 Fan-out](https://miguelelgallo.github.io/enterprise-graphs/#w15) · [16 Change review](https://miguelelgallo.github.io/enterprise-graphs/#w16) |

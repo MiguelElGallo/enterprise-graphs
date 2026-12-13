@@ -30,7 +30,7 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 | Week | One idea | What readers can take away |
 |---|---|---|
-| [01](#w01) | Filter dependencies | Standalone SQL and a browser calculator |
+| [01](#w01) | Report dependencies | A working sales report and a checklist for investigating changes |
 | [02](#w02) | Graph traversal | A recursive query that stops on cycles |
 | [03](#w03) | Business vocabulary | A SKOS glossary that flags an ambiguous label |
 | [04](#w04) | Entity identity | An RDF identifier and round-trip test |
@@ -51,17 +51,19 @@ For a longer article every fourth week, combine the preceding experiments into o
 
 <a id="w01"></a>
 
-### 01 · Eligible orders fell €400. Which input changed?
+### 01 · Which stores count?
 
-**Learn** how a filter can affect a result without supplying any euros. Specify the grain first. Each row represents one order. The eligible accounts form a set.
+You manage North. Someone listed Station under North even though the store belongs to South. Your weekly report counts every store marked North.
 
-**[Run in the browser](https://miguelelgallo.github.io/enterprise-graphs/#w01)** · Companion lab `uv run --locked run.py 1` with [one standalone SQL file](labs/01_filter.sql). Open the [interactive example](publishing/filter.html) and switch account B off.
+**[Open the report](https://miguelelgallo.github.io/enterprise-graphs/#w01)** and select **Move Station to South**. Compare the two totals. Then answer the question about Harbor.
 
-**Check** that both revisions contain €1,250 in orders. The eligible total moves from €1,000 to €600. Add a second B membership to v1. The amount stays put because the query uses EXISTS. Predict what a join would do.
+**Check your reasoning.** North drops from €1,000 to €600. Station’s €400 now counts toward South. All three stores still sold €1,250. A report needs both the sales amounts and a way to choose the stores. Each is a dependency.
 
-**Post** the before/after table and ask which upstream table readers would check first. Call this order value. Revenue recognition would require a separate business definition.
+**Try it at work.** Pick a report. Draw one arrow from the records that supply the amounts and another from the list that decides what counts. Which list would you check first if a store went missing?
 
-**Read** the filter-only example under [Snowflake lineage limitations](https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage) and the transformation types in [OpenLineage](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/).
+**Reproduce the result** with [the SQL file](labs/stores.sql) or `uv run --locked run.py 1`. Read about [joining the two tables in DuckDB](https://duckdb.org/docs/stable/sql/query_syntax/from) and [recording a filter in OpenLineage](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/).
+
+**Post** the before and after totals. Ask readers which records they would check if North looked wrong again.
 
 <a id="w02"></a>
 
