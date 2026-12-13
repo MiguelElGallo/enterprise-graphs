@@ -119,7 +119,15 @@ for (const name of files) {
   assert.notDeepEqual(lesson.expected, lesson.answer);
   course.push({ ...lesson, id, name });
 }
-assert(course.length);
+// Validate the full source collection, then ship only the published lessons.
+const published = JSON.parse(read("published.json", "utf8"));
+const visible = course.filter((lesson) => published.includes(lesson.id));
+assert(visible.length, "Publish at least one lesson");
+assert.deepEqual(
+  visible.map((lesson) => lesson.id),
+  published,
+  "Published IDs must exist and appear once in course order",
+);
 const pkg = JSON.parse(read("package.json"));
 const wasmDir = "node_modules/@duckdb/duckdb-wasm/dist/";
 const binary = read(wasmDir + "duckdb-eh.wasm");
@@ -149,7 +157,7 @@ const result = await build({
   outdir: "assets",
   legalComments: "inline",
   define: {
-    __LESSONS__: JSON.stringify(course),
+    __LESSONS__: JSON.stringify(visible),
     __ENGINE__: JSON.stringify(version),
   },
 });
@@ -206,4 +214,10 @@ write(
     .replace("APP_HASH", hash(read("assets/classroom.js")))
     .replace("STYLE_HASH", hash(read("web/course.css"))),
 );
-console.log("Built", course.length, "lessons.");
+console.log(
+  "Published",
+  visible.length,
+  "of",
+  course.length,
+  "lessons in the browser build.",
+);

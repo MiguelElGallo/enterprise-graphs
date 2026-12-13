@@ -1,6 +1,12 @@
 # Add a browser experiment
 
-A lesson is a JavaScript file that exports a data object. The framework owns the database, editor, navigation, progress, result tables and checks. To add the next lesson, copy [08-evidence.js](lessons/08-evidence.js) to `lessons/17-your-topic.js`. Choose the next unused two-digit number. Do not renumber published lessons because their URLs and progress keys use this number.
+A lesson is a JavaScript file that exports a data object. The framework owns the database, editor, navigation, progress, result tables and checks. To add the next lesson, copy `lessons/08-evidence.js` to `lessons/17-your-topic.js`. Choose the next unused two-digit number. Do not renumber published lessons because their URLs and progress keys use this number.
+
+## Choose the published lessons
+
+The public classroom includes only the lesson IDs in `published.json`. The build validates every lesson and includes only the selected content in the browser bundle. Completion marks for unpublished lessons stay saved but do not count toward the displayed progress.
+
+Keep future lesson outlines in `ROADMAP.md`. When a lesson is ready, add its ID in numerical order, move its section into `PLAN.md` and update the overview and README. Review the previous lesson’s closing paragraph. The renderer links the last tutorial to the field guide automatically. Rebuild the classroom and guide, then check both sets of links.
 
 ## Design each tutorial around one decision
 
@@ -43,13 +49,13 @@ npm run build
 npm start
 ```
 
-Open [the local classroom](http://127.0.0.1:8046/) and choose your lesson. Edit the lesson file and run the build again to pick up changes. No route registration or changes to the site shell are required. The original 16-week reading guide remains a separate document.
+Open [the local classroom](http://127.0.0.1:8046/) and choose your lesson. Edit the lesson file and run the build again to pick up changes. No route registration or changes to the site shell are required. For local preview of a new lesson, add its ID to a local copy of the list and rebuild. Restore the published list and rebuild before committing a draft.
 
 ## Verify and publish
 
-With Chrome and [uv](https://docs.astral.sh/uv/) installed, run `npm test`. The test serves a temporary local site, opens every lesson on desktop and phone layouts, runs both result checks and verifies recovery and downloads. To test a deployed build, set COURSE_URL to the complete base URL including the trailing slash. Run `uv run --locked run.py all` for the separate local lab suite.
+With Chrome and [uv](https://docs.astral.sh/uv/) installed, run `npm test`. The test serves a temporary local site, opens every published lesson on desktop and phone layouts, runs both result checks and verifies recovery and downloads. To test a deployed build, set COURSE_URL to the complete base URL including the trailing slash. Run `uv run --locked --group guide python tests/drafts.py` to test every lesson in a temporary build. Run `uv run --locked run.py all` for the separate local lab suite.
 
-Commit lesson sources, index.html, publishing/filter.html and assets together. GitHub Pages serves the committed main branch from the repository root. The build regenerates the runtime, worker, compressed Wasm file, CSS reference, static HTML and third-party notices. Avoid hand edits to generated files. For changes to PLAN.md, RESEARCH.md or publishing/KIT.md, run `uv run --locked --group guide python build_guide.py` and commit guide.html.
+Commit lesson sources, index.html, publishing/filter.html and assets together. GitHub Pages serves the committed main branch from the repository root. The build regenerates the runtime, worker, compressed Wasm file, CSS reference, static HTML and third-party notices. Avoid hand edits to generated files. For changes to PLAN.md, reading.md or publishing/KIT.md, run `uv run --locked --group guide python build_guide.py` and commit guide.html.
 
 ## How it works
 

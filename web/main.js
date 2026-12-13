@@ -18,6 +18,7 @@ const repo = "https://github.com/MiguelElGallo/enterprise-graphs";
 const $ = (s) => document.querySelector(s);
 const engine = new Engine();
 const completed = new Set();
+const archived = new Set();
 const drafts = new Map();
 let current,
   view,
@@ -33,6 +34,7 @@ const saveKey = "enterprise-graphs:exercises:v1";
 try {
   for (const id of JSON.parse(localStorage.getItem(saveKey) || "[]"))
     if (lessons.some((l) => l.id === id)) completed.add(id);
+    else if (typeof id === "string" && /^\d{2}$/.test(id)) archived.add(id);
 } catch {}
 const extensions = [
   EditorView.lineWrapping,
@@ -85,8 +87,8 @@ function outline() {
         );
       })
       .join("")}</nav>
-    <div class="links"><a href="about.html">About this course</a><a href="guide.html#research">Research brief ↗</a><a href="guide.html">Field guide ↗</a>
-    <a href="${repo}/archive/refs/heads/main.zip">Download course ↓</a></div>`;
+    <div class="links"><a href="about.html">About this course</a><a href="guide.html#research">Further reading ↗</a><a href="guide.html">Field guide ↗</a>
+    </div>`;
 }
 function menu(show) {
   $("#menu").setAttribute("aria-expanded", String(show));
@@ -255,7 +257,7 @@ function matches(actual, expected) {
 function markComplete(l) {
   completed.add(l.id);
   try {
-    localStorage.setItem(saveKey, JSON.stringify([...completed]));
+    localStorage.setItem(saveKey, JSON.stringify([...completed, ...archived]));
   } catch {}
   outline();
 }
@@ -364,12 +366,15 @@ async function run() {
 }
 let navigation = Promise.resolve();
 function route() {
-  const id = location.hash.slice(2);
   if (["#research", "#kit"].includes(location.hash)) {
     location.replace("guide.html" + location.hash);
     return;
   }
-  const l = lessons.find((x) => x.id === id) || lessons[0];
+  const selected = lessons.find((x) => href(x) === location.hash);
+  const l = selected || lessons[0];
+  if (!selected && location.hash.startsWith("#w")) {
+    window.history.replaceState(null, "", href(l));
+  }
   if (current === l && location.hash === href(l)) {
     window.scrollTo(0, 0);
     return;

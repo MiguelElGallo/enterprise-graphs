@@ -56,7 +56,7 @@ export default {
   trySql:
     "Run the query for Sales. Replace 'Sales' with 'Company sales' and run it again. How many definitions match now?",
   bridge:
-    "One name can have two meanings. In Lesson 4, you’ll see what happens when two systems use the same customer number.",
+    "Try this with one of your reports. Pick a number, trace where it appears and write a definition that tells a colleague exactly what counts.",
   read: [
     [
       "DuckDB · Group rows before adding up amounts",

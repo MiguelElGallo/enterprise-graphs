@@ -65,18 +65,3 @@ If someone asked for sales today, which detail would you need before you could a
 4. Give one command, a versioned link and the expected output.
 5. Break one assumption. Report what changed, what stayed fixed and what remains unknown.
 6. Ask readers to try a specific variation. Record replies that expose a faulty assumption.
-
-## Four longer pieces
-
-| After | Working title | Evidence to assemble |
-|---|---|---|
-| 04 | Why two reports can disagree about sales | Before/after sums, dependency routes, glossary and record IDs |
-| 08 | Three things a graph can tell you about a metric | A deduction, a failed check and a path with supporting evidence |
-| 12 | Why a catalog cannot tell the whole history of a number | Manifest diff, filter facet, namespaced rows and January replay |
-| 16 | What I would want to see before approving a data change | A transfer case, the visibility test, fan-out measurements and review packet |
-
-## Quality bar
-
-Use the [tracker](tracker.csv) to record actual dates, version, result, public URL and feedback. Keep drafts and published posts distinct. Score each release on reproducibility, explanation and scope. Could a fresh reader run it? Can they explain a failed case? Is every claim identifiable as a documented feature, a local observation or a proposal? Delay claims that fail those checks.
-
-A useful reply is a successful reproduction, a counterexample or a request to apply the method to an unfamiliar dataset. At weeks 4, 8 and 12, use these signals to decide where to spend extra time.

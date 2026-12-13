@@ -123,7 +123,7 @@ export function tutorial({
         <p id="feedback" role="status"></p>
         <div class="handoff" hidden>
           <p>${esc(l.bridge)}</p>
-          <a href="#w${next.id}">Next · ${esc(next.title)} →</a>
+          ${next ? `<a href="#w${next.id}">Next · ${esc(next.title)} →</a>` : '<a href="guide.html">Review the lessons in the field guide →</a>'}
         </div>
       </section>
       <h2 class="meta">Optional reading and practice</h2>
