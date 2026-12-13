@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which orders count? · Enterprise graphs 01</title>
+<title>Which orders count? · Enterprise graphs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#162e35;font:17px/1.5 system-ui,sans-serif}
 main{width:min(920px,94%);margin:4vh auto;padding:clamp(16px,4vw,48px);background:white;border-top:6px solid #08786d;border-radius:4px}
@@ -17,7 +17,7 @@ summary{cursor:pointer;color:#08645a;font-weight:bold}pre{overflow:auto;backgrou
 @media(max-width:670px){.grid{grid-template-columns:1fr}main{margin:1vh auto}label{padding:8px 0}}
 </style>
 <main>
-<small>Enterprise graphs &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Synthetic orders</small>
+<small>Enterprise graphs &nbsp; / &nbsp; Extra example &nbsp; · &nbsp; Synthetic orders</small>
 <h1>Which orders count?</h1>
 <p>Three orders add up to €1,250. Change the eligibility list and watch the metric. The orders stay the same.</p>
 <div class="grid">
@@ -36,7 +36,7 @@ summary{cursor:pointer;color:#08645a;font-weight:bold}pre{overflow:auto;backgrou
 </article></div>
 <footer><b>Follow the two inputs.</b> Order amounts supply the euros. Account eligibility decides which rows enter the sum. A useful dependency graph records both relationships.
 <p>Try switching from v1 to v2. Which team would you ask to explain the difference?</p>
-<p><a href="../#w01">Edit the query in lesson 1 →</a></p>
+<p><a href="../#w01">Back to the course →</a></p>
 <details><summary>See the live DuckDB query</summary><pre id="live-query"></pre></details>
 <details><summary>Reproduce both revisions in DuckDB</summary>
 <p>Run this SQL separately to check the original two scenarios.</p><pre><code>-- DuckDB. One row per order. The eligible accounts are a set, so use EXISTS.

@@ -1,5 +1,5 @@
 Week,Question,Command,Target date,Version,My prediction,Result,Counterexample,Review,Published URL,Reader feedback
-01,Eligible orders fell €400. Which input changed?,uv run --locked run.py 1,,,,,,,,
+01,Which stores count?,uv run --locked run.py 1,,,,,,,,
 02,How many dashboards should we warn?,uv run --locked run.py 2,,,,,,,,
 03,Sales means two things. Which one goes on the board?,uv run --locked run.py 3,,,,,,,,
 04,Is customer 42 the same in billing and CRM?,uv run --locked run.py 4,,,,,,,,

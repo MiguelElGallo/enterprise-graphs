@@ -44,24 +44,79 @@ def reported(page: Page, message: str):
     assert message in report, (page.url, report)
 
 
+def stores(page: Page):
+    move = page.locator("#move")
+    progress = page.locator("progress")
+    previous = int(progress.get_attribute("value") or 0)
+
+    def check_report(fixed: bool):
+        page.wait_for_selector("#move:enabled")
+        assert page.locator("#more").is_visible() == fixed
+        assert page.locator("#store-list tr").all_inner_texts() == [
+            "Harbor\tNorth\t€600",
+            "Station\t" + ("South" if fixed else "North") + "\t€400",
+            "Market\tSouth\t€250",
+        ]
+        assert page.locator("#company").inner_text() == "€1,250"
+        assert page.locator("#north").text_content() == (
+            "€1,000 €600" if fixed else "€1,000"
+        )
+        assert not page.locator("#store-sql").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    check_report(False)
+    move.press("Enter")
+    check_report(True)
+    assert "€400" in page.locator("#outcome").inner_text()
+    assert "dependency" in page.locator(".idea").inner_text()
+    page.locator('[data-choice="0"]').click()
+    assert "amounts" in page.locator("#feedback.retry").inner_text()
+    assert progress.get_attribute("value") == str(previous)
+    assert not page.locator(".handoff").is_visible()
+    page.locator('[data-choice="1"]').click()
+    assert "Harbor" in page.locator("#feedback.right").inner_text()
+    assert progress.get_attribute("value") == str(previous or 1)
+    assert page.locator('.handoff a[href="#w02"]').is_visible()
+    for name in ["graph", "workplace", "reference"]:
+        page.locator(f"#{name} > summary").click()
+        assert page.locator(f"#{name} p").first.is_visible()
+    assert page.locator(".store-graph b").all_inner_texts() == [
+        "Sales records",
+        "Store list",
+    ]
+    page.locator(".setup summary").click()
+    assert "UPDATE regions" in page.locator(".setup pre").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    editor = page.locator("#store-sql")
+    north = editor.input_value()
+    for query, amount in [
+        (north, "600"),
+        ("SELECT FROM ;", None),
+        (north.replace("North", "South"), "650"),
+    ]:
+        editor.fill(query)
+        page.locator("#run").click()
+        page.wait_for_selector("#run:enabled")
+        if amount:
+            assert page.locator("#sql-result td").inner_text() == amount
+        else:
+            assert "Error" in page.locator("#sql-result").inner_text()
+        assert page.locator("#north").text_content() == "€1,000 €600"
+    page.locator("#reset").click()
+    assert editor.input_value() == north
+    assert not page.locator("#sql-result").inner_text()
+    move.click()
+    check_report(False)
+    assert progress.get_attribute("value") == str(previous or 1)
+    print("1", page.title(), "passed", flush=True)
+
+
 def explore(page: Page, index: int):
     def pick(option: str):
         button = page.locator(f'[data-option="{option}"]')
         button.click()
         assert button.get_attribute("aria-pressed") == "true"
 
-    if index == 1:
-        for option, total in [
-            ("v1", "€1,000"),
-            ("v2", "€600"),
-            ("duplicate", "€1,000"),
-            ("empty", "€0"),
-        ]:
-            pick(option)
-            assert page.locator(".metric-card strong").inner_text() == total
-            assert "€1,250" in page.locator(".metric-card").inner_text()
-            if option == "duplicate":
-                assert "€1,400" in page.locator(".finding").inner_text()
     if index == 2:
         for depth, paths, edges in [(1, 0, 1), (2, 2, 3), (3, 4, 5), (4, 4, 5)]:
             pick(str(depth))
@@ -93,7 +148,7 @@ def explore(page: Page, index: int):
     for choice in range(3):
         page.locator(f'[data-choice="{choice}"]').click()
         assert page.locator("#feedback").get_attribute("class") == (
-            "right" if choice == [1, 2, 0][index - 1] else "retry"
+            "right" if choice == {2: 2, 3: 0}[index] else "retry"
         )
     assert page.locator("#output").is_disabled()
 
@@ -101,10 +156,6 @@ def explore(page: Page, index: int):
 def verify_case(page: Page, index: int):
     # Test the business conclusion with SQL independent of the supplied solution.
     queries = {
-        1: (
-            "SELECT revision, sum(if(account='C',500,eur)), sum(eur) FILTER (WHERE eligible) FROM decisions GROUP BY revision ORDER BY revision",
-            [["v1", "1500", "1000"], ["v2", "1500", "600"]],
-        ),
         2: (
             """WITH RECURSIVE paths(node, seen) AS (
            SELECT 'rule',['rule'] UNION ALL
@@ -136,12 +187,13 @@ def exercise(page: Page, index: int):
         page.locator("#menu").click()
     page.locator(selector).click()
     page.locator(selector + '[aria-current="page"]').wait_for(state="attached")
+    if index == 1:
+        stores(page)
+        return
     page.locator("#run:enabled").wait_for()
     page.locator("#pane table").first.wait_for()
     assert page.locator(".bench").evaluate("el=>getComputedStyle(el).display==='grid'")
     assert page.locator("#menu").is_visible() == page.evaluate("innerWidth <= 1020")
-    if index == 1:
-        assert page.locator("#pane").evaluate("e=>e.scrollHeight<=e.clientHeight+1")
     assert page.locator("#pane table").count() >= 1, (
         page.url,
         page.locator("#report").inner_text(),
@@ -181,7 +233,7 @@ with site() as url, sync_playwright() as pw:
     )
     page.set_default_timeout(65000)
     page.goto(url)
-    page.wait_for_selector("#run:enabled")
+    page.wait_for_selector("#move:enabled")
     page.set_default_timeout(18000)
     print(page.locator("#state").inner_text(), url)
     count = len(list(Path("lessons").glob("[0-9][0-9]-*.js")))

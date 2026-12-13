@@ -1051,3 +1051,239 @@ footer {
     font-size: 17px;
   }
 }
+
+/* Lesson 1 keeps the report and the explanation in one reading column. */
+.stores {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.stores p + p {
+  margin-top: 10px;
+}
+.stores > p {
+  font-size: 17px;
+}
+.stores .week {
+  margin: 22px 0;
+  border: 1px solid #cddcd6;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 6px 24px #142f340a;
+  scroll-margin-top: 84px;
+}
+.week .meta {
+  margin: 0 0 12px;
+}
+.week table {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.week th,
+.week td {
+  padding: 7px 12px;
+  background: none;
+  border: 0;
+}
+.week thead {
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.week tr > :last-child {
+  text-align: right;
+}
+#station {
+  background: #fff1d8;
+}
+.corrected #station {
+  background: var(--mint);
+}
+.totals,
+.store-graph {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.totals div,
+.store-graph div,
+.store-graph strong {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--paper);
+  font-weight: 650;
+}
+.totals div:first-child,
+.store-graph strong {
+  background: #133e3b;
+  color: white;
+}
+.totals strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.totals del {
+  color: #b5d3c8;
+  font-size: 17px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+#move {
+  margin-top: 14px;
+  padding: 12px 20px;
+  font-size: 16px;
+  color: white;
+  background: var(--green);
+}
+#move:hover:enabled {
+  background: #034e42;
+}
+.corrected #move {
+  background: var(--paper);
+  color: var(--green);
+  font-size: 14px;
+  padding: 9px 14px;
+}
+.corrected #move:hover:enabled {
+  background: var(--mint);
+}
+.stores h2:not(.meta) {
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.idea {
+  background: #e8f7ef;
+  border-radius: 12px;
+  padding: 22px 26px;
+}
+.try-store {
+  margin: 30px 0;
+}
+.try-store .meta {
+  margin-bottom: 10px;
+}
+.try-store .choices {
+  margin-top: 14px;
+}
+.stores details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.stores summary {
+  cursor: pointer;
+  font-weight: 780;
+}
+.stores summary span {
+  float: right;
+  font-weight: 550;
+  font-size: 13px;
+  color: var(--muted);
+}
+.stores details p,
+.stores details label {
+  display: block;
+  margin: 12px 0;
+}
+.stores li + li {
+  margin-top: 8px;
+}
+.stores ol {
+  padding-left: 22px;
+}
+.store-graph {
+  text-align: center;
+}
+.store-graph div {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  font-weight: 500;
+}
+.store-graph b {
+  color: var(--ink);
+  font-size: 16px;
+}
+.store-graph em {
+  font: 24px/1.3 var(--mono);
+  color: var(--green);
+  margin-top: auto;
+}
+.store-graph strong {
+  grid-column: span 2;
+  font-size: 17px;
+}
+.stores .setup {
+  font-size: 14px;
+  padding-bottom: 0;
+}
+.stores pre,
+#store-sql {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font: 14px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e7f7f0;
+  background: #142f34;
+}
+#store-sql {
+  resize: vertical;
+  min-height: 120px;
+}
+.stores #reset {
+  color: var(--ink);
+}
+#sql-result {
+  overflow-wrap: anywhere;
+}
+.handoff {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.handoff > a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 750;
+}
+@media (max-width: 540px) {
+  .stores > p {
+    font-size: 16px;
+  }
+  .stores .week,
+  .stores .idea {
+    padding: 15px;
+  }
+  .week th,
+  .week td {
+    padding: 6px 5px;
+  }
+  .totals div,
+  .store-graph div {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .totals strong {
+    font-size: 24px;
+  }
+  .totals del {
+    display: block;
+    font-size: 15px;
+  }
+  #move {
+    width: 100%;
+    padding-inline: 6px;
+  }
+  .stores summary span {
+    display: none;
+  }
+  #store-sql {
+    font-size: 16px;
+    min-height: 220px;
+  }
+}

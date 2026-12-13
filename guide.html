@@ -24,7 +24,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 @media(max-width:850px){main{display:block;padding:20px 5%}aside{position:static;font-size:15px}aside>a{display:inline-block;margin-right:12px}nav{grid-template-columns:repeat(8,1fr);margin:8px 0 16px}nav a{font-size:13px}h2{font-size:29px}h3{font-size:22px}td,th{padding:7px}article{overflow-wrap:anywhere}.scroll table{min-width:540px}}
 @media print{aside,.start{display:none}main{display:block}body{font-size:11pt}section{break-before:page}h2,h3{break-after:avoid}tr{break-inside:avoid}.scroll{overflow:visible}.scroll table{min-width:0}}
 </style>
-<main><aside><small>Jump to week</small><nav><a href="#w01" title="Eligible orders fell €400. Which input changed?">01</a><a href="#w02" title="How many dashboards should we warn?">02</a><a href="#w03" title="Sales means two things. Which one goes on the board?">03</a><a href="#w04" title="Is customer 42 the same in billing and CRM?">04</a><a href="#w05" title="Can the graph answer a question we never stored?">05</a><a href="#w06" title="Can an unowned metric pass a release check?">06</a><a href="#w07" title="Which dashboards depend on eligibility, and who owns the metric?">07</a><a href="#w08" title="When do you need the paths themselves?">08</a><a href="#w09" title="A dbt parent appears in the manifest. Did this run use it?">09</a><a href="#w10" title="How do we keep the filter from disappearing?">10</a><a href="#w11" title="When two catalogs say orders, should we merge them?">11</a><a href="#w12" title="Who owned this metric on January 15?">12</a><a href="#w13" title="Which shipments contain material from Mill 7?">13</a><a href="#w14" title="Can a visible answer reveal a hidden connection?">14</a><a href="#w15" title="One million edges. How much work is three hops?">15</a><a href="#w16" title="What evidence belongs in a change review?">16</a></nav>
+<main><aside><small>Jump to week</small><nav><a href="#w01" title="Which stores count?">01</a><a href="#w02" title="How many dashboards should we warn?">02</a><a href="#w03" title="Sales means two things. Which one goes on the board?">03</a><a href="#w04" title="Is customer 42 the same in billing and CRM?">04</a><a href="#w05" title="Can the graph answer a question we never stored?">05</a><a href="#w06" title="Can an unowned metric pass a release check?">06</a><a href="#w07" title="Which dashboards depend on eligibility, and who owns the metric?">07</a><a href="#w08" title="When do you need the paths themselves?">08</a><a href="#w09" title="A dbt parent appears in the manifest. Did this run use it?">09</a><a href="#w10" title="How do we keep the filter from disappearing?">10</a><a href="#w11" title="When two catalogs say orders, should we merge them?">11</a><a href="#w12" title="Who owned this metric on January 15?">12</a><a href="#w13" title="Which shipments contain material from Mill 7?">13</a><a href="#w14" title="Can a visible answer reveal a hidden connection?">14</a><a href="#w15" title="One million edges. How much work is three hops?">15</a><a href="#w16" title="What evidence belongs in a change review?">16</a></nav>
 <a href="#plan">Weekly plan</a><a href="#research">Research brief</a><a href="#kit">Publishing kit</a>
 <a href="publishing/tracker.csv">Tracker ↓</a><a href="evidence/run.txt">Test results</a>
 <a href="https://github.com/MiguelElGallo/enterprise-graphs">GitHub ↗</a><a href="https://github.com/MiguelElGallo/enterprise-graphs/archive/refs/heads/main.zip">Download ZIP ↓</a></aside>
@@ -86,8 +86,8 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <tbody>
 <tr>
 <td><a href="#w01">01</a></td>
-<td>Filter dependencies</td>
-<td>Standalone SQL and a browser calculator</td>
+<td>Report dependencies</td>
+<td>A working sales report and a checklist for investigating changes</td>
 </tr>
 <tr>
 <td><a href="#w02">02</a></td>
@@ -167,12 +167,13 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 </tbody>
 </table></div>
 <h2>Act 1 · What changed?</h2>
-<h3 id="w01"><span>01</span> Eligible orders fell €400. Which input changed?</h3>
-<p><strong>Learn</strong> how a filter can affect a result without supplying any euros. Specify the grain first. Each row represents one order. The eligible accounts form a set.</p>
-<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w01">Run in the browser</a></strong> · Companion lab <code>uv run --locked run.py 1</code> with <a href="labs/01_filter.sql">one standalone SQL file</a>. Open the <a href="publishing/filter.html">interactive example</a> and switch account B off.</p>
-<p><strong>Check</strong> that both revisions contain €1,250 in orders. The eligible total moves from €1,000 to €600. Add a second B membership to v1. The amount stays put because the query uses EXISTS. Predict what a join would do.</p>
-<p><strong>Post</strong> the before/after table and ask which upstream table readers would check first. Call this order value. Revenue recognition would require a separate business definition.</p>
-<p><strong>Read</strong> the filter-only example under <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage">Snowflake lineage limitations</a> and the transformation types in <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">OpenLineage</a>.</p>
+<h3 id="w01"><span>01</span> Which stores count?</h3>
+<p>You manage North. Someone listed Station under North even though the store belongs to South. Your weekly report counts every store marked North.</p>
+<p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w01">Open the report</a></strong> and select <strong>Move Station to South</strong>. Compare the two totals. Then answer the question about Harbor.</p>
+<p><strong>Check your reasoning.</strong> North drops from €1,000 to €600. Station’s €400 now counts toward South. All three stores still sold €1,250. A report needs both the sales amounts and a way to choose the stores. Each is a dependency.</p>
+<p><strong>Try it at work.</strong> Pick a report. Draw one arrow from the records that supply the amounts and another from the list that decides what counts. Which list would you check first if a store went missing?</p>
+<p><strong>Reproduce the result</strong> with <a href="labs/stores.sql">the SQL file</a> or <code>uv run --locked run.py 1</code>. Read about <a href="https://duckdb.org/docs/stable/sql/query_syntax/from">joining the two tables in DuckDB</a> and <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">recording a filter in OpenLineage</a>.</p>
+<p><strong>Post</strong> the before and after totals. Ask readers which records they would check if North looked wrong again.</p>
 <h3 id="w02"><span>02</span> How many dashboards should we warn?</h3>
 <p><strong>Learn</strong> directed edges, reachability, hop count and cycles. An arrow goes from the influencing input to the affected output. Ownership has a different meaning.</p>
 <p><strong><a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Run in the browser</a></strong> · Companion lab <code>uv run --locked run.py 2</code> with <a href="labs/02_walk.sql">recursive SQL</a> and the <a href="data/edges.csv">edge list</a>. The query deliberately adds one reverse edge to test a cycle.</p>
@@ -291,9 +292,9 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 </thead>
 <tbody>
 <tr>
-<td>Did underlying order value fall?</td>
-<td>All orders remain €1,250</td>
-<td>Say €400 of orders vanished</td>
+<td>Did company sales fall?</td>
+<td>All stores still total €1,250</td>
+<td>Say €400 in sales vanished</td>
 <td>01</td>
 </tr>
 <tr>
@@ -334,7 +335,7 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 </tr>
 </tbody>
 </table></div>
-<p>The distinction is measurable. In the first example, traverse only value contributions and you miss both relevant dashboards. Include the filter link and both are found. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.</p>
+<p>The distinction is measurable. In the dashboard example in week 2, traverse only value contributions and you miss both relevant dashboards. Include the filter link and both are found. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.</p>
 <h3>2 · Treat metadata as evidence with limits</h3>
 <p><a href="https://engineering.fb.com/2025/01/22/security/how-meta-discovers-data-flows-via-lineage-at-scale/">Meta’s engineering account</a> explains how several collection methods contribute signals. Static analysis can include code that never runs. Runtime collection depends on what executed and what was instrumented. That motivates the comparison of declared and observed edges in week 9.</p>
 <p>The most useful discrepancy for a first post is a difference in semantics across tools. <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage">Snowflake’s lineage documentation</a> specifically describes the omission of a table used only for filtering or joining when its data does not move to the target. <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">OpenLineage</a> can represent an indirect FILTER influence. One describes capture behavior. The other describes what a format can express. The DuckDB query demonstrates the business consequence independently. It cannot establish what a particular integration recorded.</p>
@@ -485,42 +486,39 @@ p{margin:13px 0}li{margin:8px 0}.start{display:block;color:white;background:#136
 <p><strong>Evidence boundaries</strong> — Standards define semantics. Industry studies describe specific deployments. Vendor manuals describe supported behavior under stated conditions. Product examples may change, especially previews. Recheck them when the relevant week arrives. Only the bundled local experiments were executed for this plan.</p></section>
 <section id="kit"><header>Editorial resources</header><h1>The publishing kit</h1>
 <h2>Example post for week 1</h2>
-<p><strong>Eligible order value fell €400. Every order was still there.</strong></p>
-<p>How can a data team explain that difference? Start with three orders and a list of eligible accounts.</p>
+<p><strong>North’s sales report dropped by €400. Every sale was still there.</strong></p>
+<p>Imagine you manage three stores. Harbor sold €600, Station sold €400 and Market sold €250. Your weekly report adds up the stores marked North.</p>
+<p>Someone marked Station as North by mistake. You correct its region to South and run the same report again.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th></th>
-<th style="text-align: right;">All orders</th>
-<th style="text-align: right;">Eligible orders</th>
+<th>Stores marked North</th>
+<th style="text-align: right;">North report</th>
+<th style="text-align: right;">All stores</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Accounts A and B qualify</td>
-<td style="text-align: right;">€1,250</td>
+<td>Harbor and Station</td>
 <td style="text-align: right;">€1,000</td>
+<td style="text-align: right;">€1,250</td>
 </tr>
 <tr>
-<td>Only A qualifies</td>
-<td style="text-align: right;">€1,250</td>
+<td>Harbor</td>
 <td style="text-align: right;">€600</td>
+<td style="text-align: right;">€1,250</td>
 </tr>
 </tbody>
 </table></div>
-<p>Account B placed a €400 order. Removing B from the list changed which rows entered the sum. Nobody edited the order.</p>
-<p>That gives me two different relationships to record. The orders table supplies the euros. The eligibility list decides which euros count.</p>
-<p>The distinction matters when someone asks whether changing a table could affect a dashboard. A map that follows only the amount column misses part of the answer.</p>
-<p><a href="https://miguelelgallo.github.io/enterprise-graphs/publishing/filter.html">Try the interactive example</a>. Switch from v1 to v2, then include account C. Can you predict the new total?</p>
-<p>You can also run the three-order example in DuckDB with <code>duckdb &lt; labs/01_filter.sql</code>.</p>
-<p>These are synthetic records. <a href="https://miguelelgallo.github.io/enterprise-graphs/#w02">Week 2</a> follows these relationships to find which dashboards warrant a closer look.</p>
-<p><strong>When a metric moves unexpectedly, where does your team look for changes to the inclusion rules?</strong></p>
+<p>Where did the €400 go? Station’s sales now count toward South.</p>
+<p>If I drew a graph of the report, I’d draw two arrows pointing into it. One comes from the sales records. The other comes from the store list. Both are dependencies. If you leave out that second arrow, you might spend all morning checking sales amounts that were right all along.</p>
+<p><a href="https://miguelelgallo.github.io/enterprise-graphs/#w01">Try it in your browser</a>. The stores are fictional. The query runs in DuckDB.</p>
+<p>Which list decides what counts in one of your reports?</p>
 <h2>Before sharing</h2>
 <ul>
-<li>Share the <a href="publishing/filter.html">browser demo</a> and <a href="labs/01_filter.sql">the SQL</a>. Check access from a signed-out browser. For plain-text platforms, render the two table rows as short lines.</li>
-<li>Use <a href="publishing/week-01.png">the before/after image</a> for the feed. Suggested alt text — Three orders total €1,250 in both revisions. Removing account B from eligibility lowers the included sum from €1,000 to €600.</li>
-<li>For a source note, link to <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage">Snowflake’s filter-only limitation</a> and <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">the OpenLineage column facet</a>. Keep product behavior separate from the local SQL result.</li>
-<li>The v2 plus C answer is €850. If someone asks about duplicates, point to EXISTS. A join that returns multiple matches per order can inflate the sum.</li>
+<li>Share the <a href="https://miguelelgallo.github.io/enterprise-graphs/#w01">browser lesson</a> and <a href="labs/stores.sql">standalone SQL</a>. Run <code>uv run --locked run.py 1</code> to check the totals.</li>
+<li>Use the <a href="publishing/week-01.png">before and after image</a>. Suggested alt text — Moving Station to South reduces the North total from €1,000 to €600. All stores still total €1,250.</li>
+<li>For a technical source, see <a href="https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/">how OpenLineage represents filters</a>. The example assumes exactly one region per store for the week.</li>
 </ul>
 <h2>Reusable short-post structure</h2>
 <ol>

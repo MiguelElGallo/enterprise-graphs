@@ -1,3 +1,4 @@
+import { storeReport } from "./store-report.js";
 import {
   escapeText as esc,
   investigation,
@@ -257,17 +258,20 @@ function matches(actual, expected) {
       JSON.stringify(normalize(expected))
   );
 }
+function markComplete(l) {
+  completed.add(l.id);
+  try {
+    localStorage.setItem(saveKey, JSON.stringify([...completed]));
+  } catch {}
+  outline();
+}
 function report() {
   const box = $("#report"),
     l = current;
   if (matches(result, l.answer)) {
     box.className = "ok";
     box.innerHTML = "<b>Exercise passed.</b> " + esc(l.why);
-    completed.add(l.id);
-    try {
-      localStorage.setItem(saveKey, JSON.stringify([...completed]));
-    } catch {}
-    outline();
+    markComplete(l);
   } else if (matches(result, l.expected)) {
     box.className = "ok";
     box.innerHTML =
@@ -389,6 +393,7 @@ function route() {
     if (view) {
       drafts.set(current.id, view.state.doc.toString());
       view.destroy();
+      view = null;
     }
     current = l;
     busy = false;
@@ -396,10 +401,43 @@ function route() {
     input = [];
     result = null;
     document.title = l.title + " · Enterprise Graphs";
-    draw();
     outline();
     menu(false);
     window.scrollTo(0, 0);
+    if (l.tutorial === "store-report") {
+      const root = document.createElement("div");
+      $("#lesson").replaceChildren(root);
+      await storeReport({
+        root,
+        lesson: l,
+        next: lessons[lessons.indexOf(l) + 1],
+        repo,
+        table,
+        complete: () => markComplete(l),
+        execute: async (scenario, query) => {
+          if (token !== serial) throw Error("Lesson changed.");
+          busy = true;
+          try {
+            await start();
+            if (token !== serial) throw Error("Lesson changed.");
+            return await engine.guard(
+              () => engine.execute(scenario, query),
+              15000,
+            );
+          } catch (error) {
+            if (token === serial) {
+              $("#state").textContent = "Run to restart";
+              $("#state").className = "state";
+            }
+            throw error;
+          } finally {
+            if (token === serial) busy = false;
+          }
+        },
+      });
+      return;
+    }
+    draw();
     try {
       await prepare();
     } catch (err) {

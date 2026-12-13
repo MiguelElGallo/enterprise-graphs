@@ -1,5 +1,6 @@
 import { Engine } from "./engine.js";
-import first from "../lessons/01-filters.js";
+import { orders } from "../lessons/order-case.js";
+const first = { setup: orders };
 
 const engine = new Engine();
 const boxes = [...document.querySelectorAll("input")],

@@ -20,7 +20,7 @@ In practice, write a correct answer and a tempting wrong answer for each questio
 
 | Question | Correct in this example | Tempting error | Test |
 |---|---|---|---|
-| Did underlying order value fall? | All orders remain €1,250 | Say €400 of orders vanished | 01 |
+| Did company sales fall? | All stores still total €1,250 | Say €400 in sales vanished | 01 |
 | Which assets use the filtered measure? | Board and forecast | Add ops because Finance also owns its metric | 02, 07 |
 | Are the two records numbered 42 identical? | There is insufficient evidence to merge | Merge on the local key | 04 |
 | Does the metric depend on the filter field? | Yes, by the inverse rule | Infer that every indirect path is a direct dependency | 05 |
@@ -28,7 +28,7 @@ In practice, write a correct answer and a tempting wrong answer for each questio
 | Was the audit check used in run 42? | Only a declared parent is present in our evidence | Treat the manifest as an execution trace | 09 |
 | Do two kits mean two parcels? | One parcel in the sample | Count paths as parcels | 13 |
 
-The distinction is measurable. In the first example, traverse only value contributions and you miss both relevant dashboards. Include the filter link and both are found. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.
+The distinction is measurable. In the dashboard example in week 2, traverse only value contributions and you miss both relevant dashboards. Include the filter link and both are found. That is a constructed counterexample. It does not estimate the percentage of hidden dependencies in a production catalog.
 
 ### 2 · Treat metadata as evidence with limits
 

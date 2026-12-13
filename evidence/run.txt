@@ -1,8 +1,8 @@
 
-01_filter
-['revision', 'all_orders_eur', 'eligible_orders_eur']
-('v1', 1250, 1000)
-('v2', 1250, 600)
+stores
+['stage', 'all_stores', 'north_sales']
+('Before', 1250, 1000)
+('After', 1250, 600)
 PASS
 
 02_walk

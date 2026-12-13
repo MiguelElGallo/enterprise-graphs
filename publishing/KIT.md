@@ -2,35 +2,30 @@
 
 ## Example post for week 1
 
-**Eligible order value fell €400. Every order was still there.**
+**North’s sales report dropped by €400. Every sale was still there.**
 
-How can a data team explain that difference? Start with three orders and a list of eligible accounts.
+Imagine you manage three stores. Harbor sold €600, Station sold €400 and Market sold €250. Your weekly report adds up the stores marked North.
 
-| | All orders | Eligible orders |
+Someone marked Station as North by mistake. You correct its region to South and run the same report again.
+
+| Stores marked North | North report | All stores |
 |---|---:|---:|
-| Accounts A and B qualify | €1,250 | €1,000 |
-| Only A qualifies | €1,250 | €600 |
+| Harbor and Station | €1,000 | €1,250 |
+| Harbor | €600 | €1,250 |
 
-Account B placed a €400 order. Removing B from the list changed which rows entered the sum. Nobody edited the order.
+Where did the €400 go? Station’s sales now count toward South.
 
-That gives me two different relationships to record. The orders table supplies the euros. The eligibility list decides which euros count.
+If I drew a graph of the report, I’d draw two arrows pointing into it. One comes from the sales records. The other comes from the store list. Both are dependencies. If you leave out that second arrow, you might spend all morning checking sales amounts that were right all along.
 
-The distinction matters when someone asks whether changing a table could affect a dashboard. A map that follows only the amount column misses part of the answer.
+[Try it in your browser](https://miguelelgallo.github.io/enterprise-graphs/#w01). The stores are fictional. The query runs in DuckDB.
 
-[Try the interactive example](https://miguelelgallo.github.io/enterprise-graphs/publishing/filter.html). Switch from v1 to v2, then include account C. Can you predict the new total?
-
-You can also run the three-order example in DuckDB with `duckdb < labs/01_filter.sql`.
-
-These are synthetic records. [Week 2](https://miguelelgallo.github.io/enterprise-graphs/#w02) follows these relationships to find which dashboards warrant a closer look.
-
-**When a metric moves unexpectedly, where does your team look for changes to the inclusion rules?**
+Which list decides what counts in one of your reports?
 
 ## Before sharing
 
-- Share the [browser demo](filter.html) and [the SQL](../labs/01_filter.sql). Check access from a signed-out browser. For plain-text platforms, render the two table rows as short lines.
-- Use [the before/after image](week-01.png) for the feed. Suggested alt text — Three orders total €1,250 in both revisions. Removing account B from eligibility lowers the included sum from €1,000 to €600.
-- For a source note, link to [Snowflake’s filter-only limitation](https://docs.snowflake.com/en/user-guide/ui-snowsight-lineage) and [the OpenLineage column facet](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/). Keep product behavior separate from the local SQL result.
-- The v2 plus C answer is €850. If someone asks about duplicates, point to EXISTS. A join that returns multiple matches per order can inflate the sum.
+- Share the [browser lesson](https://miguelelgallo.github.io/enterprise-graphs/#w01) and [standalone SQL](../labs/stores.sql). Run `uv run --locked run.py 1` to check the totals.
+- Use the [before and after image](week-01.png). Suggested alt text — Moving Station to South reduces the North total from €1,000 to €600. All stores still total €1,250.
+- For a technical source, see [how OpenLineage represents filters](https://openlineage.io/docs/spec/facets/dataset-facets/column_lineage_facet/). The example assumes exactly one region per store for the week.
 
 ## Reusable short-post structure
 
