@@ -6,3 +6,5 @@ __pycache__/
 # Personal posting drafts and planning copies
 *.local.md
 *.local.csv
+
+node_modules/

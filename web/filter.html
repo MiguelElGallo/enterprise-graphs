@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which orders count? · Enterprise graphs 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#162e35;font:17px/1.5 system-ui,sans-serif}
+main{width:min(920px,94%);margin:4vh auto;padding:clamp(16px,4vw,48px);background:white;border-top:6px solid #08786d;border-radius:4px}
+small,.k{color:#17665e;letter-spacing:.11em;font:bold 12px/1.4 ui-monospace,monospace;text-transform:uppercase}
+h1{font:normal clamp(32px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:20px 0 8px}p{margin:12px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:25px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0 0 10px}
+label{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #d5e0dc}input{width:20px;height:20px;accent-color:#08786d}label b{margin-left:auto}
+button{color:#075b50;border:1px solid #8da7a4;padding:8px 12px;border-radius:5px;background:white;font:inherit;font-size:15px;cursor:pointer}
+button:hover{background:#e3f5ef}article{background:#123942;color:white;border-radius:8px;padding:23px}
+article .k{color:#99e6ce}strong{font:normal 47px/1.4 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.track{height:13px;border-radius:4px;background:#446069;overflow:hidden;margin:6px 0 14px}.fill{background:#8adaba;height:100%}
+#change{color:#ffdc91;font-weight:bold}footer{margin-top:24px;padding-top:16px;border-top:1px solid #d6dcda;font-size:15px}
+summary{cursor:pointer;color:#08645a;font-weight:bold}pre{overflow:auto;background:#f1f5f4;padding:15px;font-size:14px}
+@media(max-width:670px){.grid{grid-template-columns:1fr}main{margin:1vh auto}label{padding:8px 0}}
+</style>
+<main>
+<small>Enterprise graphs &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Synthetic orders</small>
+<h1>Which orders count?</h1>
+<p>Three orders add up to €1,250. Change the eligibility list and watch the metric. The orders stay the same.</p>
+<div class="grid">
+<fieldset><legend class="k">Eligible accounts</legend>
+<label><input type="checkbox" value="600" checked>Account A <b>€600</b></label>
+<label><input type="checkbox" value="400" checked>Account B <b>€400</b></label>
+<label><input type="checkbox" value="250">Account C <b>€250</b></label>
+<button id="first">v1 · A + B</button> <button id="second">v2 · A only</button>
+</fieldset>
+<article aria-live="polite">
+<div class="k">Eligible order value</div>
+<strong id="amount">…</strong>
+<div class="track"><div class="fill" id="bar" style="width:0%"></div></div>
+<div id="change">Loading DuckDB…</div>
+<div id="part"></div>
+</article></div>
+<footer><b>Follow the two inputs.</b> Order amounts supply the euros. Account eligibility decides which rows enter the sum. A useful dependency graph records both relationships.
+<p>Try switching from v1 to v2. Which team would you ask to explain the difference?</p>
+<p><a href="../#w01">Edit the query in lesson 1 →</a></p>
+<details><summary>See the live DuckDB query</summary><pre id="live-query"></pre></details>
+<details><summary>Reproduce both revisions in DuckDB</summary>
+<p>Run this SQL separately to check the original two scenarios.</p><pre><code>-- DuckDB. One row per order. The eligible accounts are a set, so use EXISTS.
+WITH orders(id, account, eur) AS (
+    VALUES (&#x27;O1&#x27;,&#x27;A&#x27;,600), (&#x27;O2&#x27;,&#x27;B&#x27;,400), (&#x27;O3&#x27;,&#x27;C&#x27;,250)
+), eligibility(revision, account) AS (
+    VALUES (&#x27;v1&#x27;,&#x27;A&#x27;), (&#x27;v1&#x27;,&#x27;B&#x27;), (&#x27;v2&#x27;,&#x27;A&#x27;)
+), scenarios(revision) AS (VALUES (&#x27;v1&#x27;), (&#x27;v2&#x27;))
+SELECT s.revision, sum(o.eur) AS all_orders_eur,
+       coalesce(sum(o.eur) FILTER (WHERE EXISTS (
+           SELECT 1 FROM eligibility e
+           WHERE e.revision = s.revision AND e.account = o.account
+       )), 0) AS eligible_orders_eur
+FROM orders o CROSS JOIN scenarios s
+GROUP BY s.revision ORDER BY s.revision;
+</code></pre></details>
+</footer></main>
+<script type="module" src="../assets/filter.js?v=FILTER_HASH"></script></html>
