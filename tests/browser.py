@@ -1,5 +1,6 @@
 """Exercise the actual student UI against a local checkout or a deployed Pages URL."""
 
+import json
 import os
 import threading
 from contextlib import contextmanager
@@ -8,6 +9,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import Page, sync_playwright
+
+published = json.loads(Path("published.json").read_text())
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -105,7 +108,13 @@ def tutorial(page: Page, index: int):
     choices.nth(expected_choice).click()
     assert f"finished Lesson {index}" in page.locator("#feedback.right").inner_text()
     assert progress.get_attribute("value") == str(max(previous, index))
-    assert page.locator(f'.handoff a[href="#w{index + 1:02}"]').is_visible()
+    position = published.index(f"{index:02}")
+    expected_target = (
+        "#w" + published[position + 1]
+        if position + 1 < len(published)
+        else "guide.html"
+    )
+    assert page.locator(".handoff a").get_attribute("href") == expected_target
     choices.nth((expected_choice + 1) % choices.count()).click()
     assert page.locator(".handoff").is_visible()
     assert progress.get_attribute("value") == str(max(previous, index))
@@ -272,35 +281,46 @@ with site() as url, sync_playwright() as pw:
     page.wait_for_selector("#move:enabled")
     page.set_default_timeout(18000)
     print(page.locator("#state").inner_text(), url)
-    count = len(list(Path("lessons").glob("[0-9][0-9]-*.js")))
-    assert page.locator("nav a").count() == count
-    for i in range(1, count + 1):
-        exercise(page, i)
+    count = len(published)
+    assert page.locator("nav a").evaluate_all("links=>links.map(a=>a.hash)") == [
+        "#w" + i for i in published
+    ]
+    assert page.locator("progress").get_attribute("max") == str(count)
+    for lesson_id in published:
+        exercise(page, int(lesson_id))
     assert page.locator("progress").get_attribute("value") == str(count)
     page.reload()
-    page.wait_for_selector("#run:enabled")
-    assert page.locator("progress").get_attribute("value") == str(count)
-    sql(page, "SELECT 9007199254740993::BIGINT, '<b>safe</b>', NULL;")
-    reported(page, "differs")
-    assert "9007199254740993" in page.locator("#pane").inner_text()
-    assert page.locator("#pane b").count() == 0
-    with page.expect_download() as downloaded:
-        page.locator("#csv").click()
-    assert "9007199254740993" in downloaded.value.path().read_text()
-    sql(page, "SELECT FROM ;")
-    page.locator("#report.error").wait_for()
-    page.locator("#reset").click()
-    page.locator("#run").click()
-    reported(page, "Starter result")
-    sql(page, "SELECT sum(sqrt(i)) FROM range(10000000000) t(i);")
-    page.get_by_role("button", name="Stop").click()
-    reported(page, "Stopped")
-    page.locator("#reset").click()
-    page.locator("#run").click()
-    reported(page, "Starter result")
+    if int(published[-1]) <= 3:
+        page.wait_for_selector("#move:enabled")
+        assert page.locator("progress").get_attribute("value") == str(count)
+        page.goto(url + "#w16")
+        page.wait_for_url(url + "#w01")
+        page.wait_for_selector("#move:enabled")
+        assert page.locator("nav [aria-current]").get_attribute("href") == "#w01"
+    else:
+        page.wait_for_selector("#run:enabled")
+        assert page.locator("progress").get_attribute("value") == str(count)
+        sql(page, "SELECT 9007199254740993::BIGINT, '<b>safe</b>', NULL;")
+        reported(page, "differs")
+        assert "9007199254740993" in page.locator("#pane").inner_text()
+        assert page.locator("#pane b").count() == 0
+        with page.expect_download() as downloaded:
+            page.locator("#csv").click()
+        assert "9007199254740993" in downloaded.value.path().read_text()
+        sql(page, "SELECT FROM ;")
+        page.locator("#report.error").wait_for()
+        page.locator("#reset").click()
+        page.locator("#run").click()
+        reported(page, "Starter result")
+        sql(page, "SELECT sum(sqrt(i)) FROM range(10000000000) t(i);")
+        page.get_by_role("button", name="Stop").click()
+        reported(page, "Stopped")
+        page.locator("#reset").click()
+        page.locator("#run").click()
+        reported(page, "Starter result")
     page.set_viewport_size({"width": 375, "height": 812})
-    for i in range(1, count + 1):
-        exercise(page, i)
+    for lesson_id in published:
+        exercise(page, int(lesson_id))
     keyboard_navigation(page, url)
     page.locator("#menu").click()
     page.get_by_role("link", name="About this course").click()
@@ -309,6 +329,13 @@ with site() as url, sync_playwright() as pw:
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator('a[href="assets/NOTICES.txt"]').click()
     assert "DuckDB and DuckDB-Wasm" in page.locator("body").inner_text()
+    if not os.environ.get("ALL_LESSONS_PREVIEW"):
+        page.goto(url + "guide.html")
+        guide_links = page.locator('a[href*="#w"]').evaluate_all(
+            "links=>links.map(a=>a.hash)"
+        )
+        assert set(guide_links) == {"#w" + i for i in published}
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.goto(url + "publishing/filter.html")
     page.get_by_text("€1,000", exact=True).wait_for()
     for mask in range(8):
@@ -331,5 +358,5 @@ with site() as url, sync_playwright() as pw:
     assert not external, external
     browser.close()
     print(
-        "Both viewports, SQL edits, progress, CSV, error recovery, cancel and request scope passed."
+        "Browser checks passed for the published lessons, progress, links and downloads."
     )

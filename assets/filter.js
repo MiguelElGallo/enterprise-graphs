@@ -1,4 +1,4 @@
-import{b as a}from"./runtime.js?v=030fd176c739";var l=`CREATE TEMP TABLE orders AS FROM (VALUES
+import{b as a}from"./runtime.js?v=20b8b26130bb";var l=`CREATE TEMP TABLE orders AS FROM (VALUES
   ('A',600), ('B',400), ('C',250)) t(account,eur);
 CREATE TEMP TABLE eligibility AS FROM (VALUES
   ('v1','A'), ('v1','B'), ('v2','A')) t(revision,account);
